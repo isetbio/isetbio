@@ -1,4 +1,4 @@
-function [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavelength, zCoeffs] = oiForSubjectAtEccentricity(subjectID, whichEye, ecc, ...
+function [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavelength, zCoeffs, centralCorrectionDiopters] = oiForSubjectAtEccentricity(subjectID, whichEye, ecc, ...
     pupilDiamMM, wavelengthsListToCompute, micronsPerDegree, varargin)
 % OIFORSUBJECTATECCENTRICITY Computes the Optical Image (OI) and Point Spread Function (PSF) for a specific subject's
 % measured ocular aberration at a given eccentricity and pupil size, using the Artal et al. (2012) dataset.
@@ -106,10 +106,24 @@ function [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavel
     obliqueAndVerticalAstigmatismErrorsMicrons = wvfAstigmatismDioptersToMicrons(obliqueAndVerticalAstigmatismErrorsDiopters, pupilDiamMM);
     
     % Obtain z-coeffs at desired eccentricity
-    zCoeffs = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc(1), ...
+    [zCoeffs, defocusAstigmatismCoeffsMicrons] = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc(1), ...
         subtractCentralRefraction, subtractCentralRefraction3D, ...
         defocusErrorMicrons, obliqueAndVerticalAstigmatismErrorsMicrons, pupilDiamMM);
-    
+
+    if (isempty(defocusAstigmatismCoeffsMicrons))
+        centralCorrectionDiopters = [];
+    else
+        if(numel(defocusAstigmatismCoeffsMicrons)>=1)
+            centralCorrectionDiopters(1) = wvfDefocusMicronsToDiopters(-defocusAstigmatismCoeffsMicrons(1), pupilDiamMM);
+            if(numel(defocusAstigmatismCoeffsMicrons)>=2)
+                centralCorrectionDiopters(2) = wvfAstigmatismMicronsToDiopters(-defocusAstigmatismCoeffsMicrons(2), pupilDiamMM);
+                if(numel(defocusAstigmatismCoeffsMicrons)>=3)
+                    centralCorrectionDiopters(3) = wvfAstigmatismMicronsToDiopters(-defocusAstigmatismCoeffsMicrons(3), pupilDiamMM);
+                end
+            end
+        end
+    end
+
     if (subjectID == 0)
         measurementPupilDiameterMM = pupilDiamMM;
     else
@@ -166,7 +180,7 @@ function [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavel
 end
 
 
-function  interpolatedZcoeffs = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc, ...
+function  [interpolatedZcoeffs, defocusAstigmatismCoeffsMicrons] = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc, ...
     subtractCentralRefraction, subtractCentralRefraction3D, ...
     defocusErrorMicrons, obliqueAndVerticalAstigmatismErrorsMicrons, pupilDiamMM)
 
@@ -185,6 +199,7 @@ function  interpolatedZcoeffs = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc,
     
     if (atLeastOneNaNCoefficient || allZeroCoefficients)
         interpolatedZcoeffs = [];
+        defocusAstigmatismCoeffsMicrons = [];
         return;
     end
 
@@ -201,6 +216,7 @@ function  interpolatedZcoeffs = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc,
     theVerticalAstigmatismZcoeffIndex = wvfOSAIndexToVectorIndex('vertical_astigmatism') - 1;
 
 
+    defocusAstigmatismCoeffsMicrons = zeros(1,3);
     for zIndex = 1:zCoeffsNum
         % Retrieve the X spatial map for this z-coeff
         z1Dmap = squeeze(zMap(:,zIndex));
@@ -208,19 +224,22 @@ function  interpolatedZcoeffs = zCoeffsForSubjectAtEcc(subjectID, whichEye, ecc,
         % Subtract central defocus from all spatial positions
         if ((zCoeffIndices(zIndex) == theDefocusZcoeffIndex) && (subtractCentralRefraction||subtractCentralRefraction3D))
             %fprintf('Subtracting central defocus: %2.2f D (%d/%d)\n', wvfDefocusMicronsToDiopters(z1Dmap(indexOfZeroEcc), pupilDiamMM), theDefocusZcoeffIndex, zIndex);
-            z1Dmap = z1Dmap - z1Dmap(indexOfZeroEcc);
+            defocusAstigmatismCoeffsMicrons(1) = z1Dmap(indexOfZeroEcc);
+            z1Dmap = z1Dmap - defocusAstigmatismCoeffsMicrons(1);
         end
 
         % Subtract oblique astigmatism from all spatial positions
         if ((zCoeffIndices(zIndex) == theObliqueAstigmatismZcoeffIndex) && (subtractCentralRefraction3D))
             %fprintf('Subtracting central oblique astigmatism: %2.2f D (%d/%d)\n', wvfAstigmatismMicronsToDiopters(z1Dmap(indexOfZeroEcc), pupilDiamMM), theObliqueAstigmatismZcoeffIndex, zIndex);
-            z1Dmap = z1Dmap - z1Dmap(indexOfZeroEcc);
+            defocusAstigmatismCoeffsMicrons(2) = z1Dmap(indexOfZeroEcc);
+            z1Dmap = z1Dmap - defocusAstigmatismCoeffsMicrons(2);
         end
 
         % Subtract vertical astigmatism from all spatial positions
         if ((zCoeffIndices(zIndex) == theVerticalAstigmatismZcoeffIndex) && (subtractCentralRefraction3D))
             %fprintf('Subtracting central vertical astigmatism: %2.2f D (%d/%d)\n', wvfAstigmatismMicronsToDiopters(z1Dmap(indexOfZeroEcc), pupilDiamMM),  theVerticalAstigmatismZcoeffIndex, zIndex);
-            z1Dmap = z1Dmap - z1Dmap(indexOfZeroEcc);
+            defocusAstigmatismCoeffsMicrons(3) = z1Dmap(indexOfZeroEcc);
+            z1Dmap = z1Dmap - defocusAstigmatismCoeffsMicrons(3);
         end
 
     

@@ -1,4 +1,4 @@
-function [oiEnsemble, psfEnsemble, zCoeffs, oiSamplingGridDegs, theMergingWeights] = oiEnsembleGenerate(obj, oiSamplingGridDegs, varargin)
+function [oiEnsemble, psfEnsemble, zCoeffs, oiSamplingGridDegs, theMergingWeights, centralCorrectionDiopters] = oiEnsembleGenerate(obj, oiSamplingGridDegs, varargin)
 % Create an ensemble of optical images and psfs
 %
 % NOTE:  BW and DHB/NC should examine the organization of this method and
@@ -121,6 +121,8 @@ oiNum = size(oiSamplingGridDegs,1);
 oiEnsemble = cell(1, oiNum);
 psfEnsemble = cell(1, oiNum);
 
+centralCorrectionDiopters = [];
+
 switch (zernikeDataBase)
     case 'MarimontWandell'
         % This doesn't use wavefront optics but implements the Marimont and
@@ -193,7 +195,7 @@ switch (zernikeDataBase)
                 targetEcc(2) = 0;
             end
 
-            [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavelength, zCoeffs] = ArtalOptics.oiForSubjectAtEccentricity(subjectID, ...
+            [theOI, thePSF, psfSupportMinutesX, psfSupportMinutesY, psfSupportWavelength, zCoeffs, centralCorrectionDiopters] = ArtalOptics.oiForSubjectAtEccentricity(subjectID, ...
                 obj.whichEye, targetEcc, pupilDiamMM, obj.wave, obj.micronsPerDegree, ...
                 'inFocusWavelength', inFocusWavelength, ...
                 'wavefrontSpatialSamples', wavefrontSpatialSamples, ...

@@ -685,7 +685,7 @@ classdef cMosaic < handle
         end
         
         % Method to generate an ensemble of OIs for the mosaic
-        [oiEnsemble, psfEnsemble, zCoeffs, oiSamplingGridDegs, mergingWeights] = oiEnsembleGenerate(obj, oiSamplingGridDegs, varargin);
+        [oiEnsemble, psfEnsemble, zCoeffs, oiSamplingGridDegs, mergingWeights, centralCorrectionDiopters] = oiEnsembleGenerate(obj, oiSamplingGridDegs, varargin);
         
         % Method to compute the mosaic response
         [absorptionsCount, noisyAbsorptionInstances, ...
