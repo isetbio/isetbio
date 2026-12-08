@@ -188,7 +188,8 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
     end
     
     thePDFfileName = strrep(thePDFfileName, 'StrehlRatioOptimization', 'StrehlRatioOptimizationPSF');
-     
+    thePDFfileName = strrep(thePDFfileName, 'StrehlRatio3Doptimization', 'StrehlRatio3DoptimizationPSF');
+
     switch (figureType)
         case 'PNG'
             thePNGfileName = strrep(thePDFfileName, '.pdf', '.png');
