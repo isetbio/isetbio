@@ -943,6 +943,9 @@ if (strcmp(domain, 'microns'))
     domainVisualizationTicks.y = sign(domainVisualizationTicks.y) .* round(abs(domainVisualizationTicks.y));
 end
 
+domainVisualizationTicks.x = unique(domainVisualizationTicks.x);
+domainVisualizationTicks.y = unique(domainVisualizationTicks.y);
+
 set(axesHandle, 'XTick', domainVisualizationTicks.x, 'YTick', domainVisualizationTicks.y);
 
 box(axesHandle, 'on');
