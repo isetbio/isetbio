@@ -14,11 +14,13 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
     p.addParameter('darkScheme', true, @islogical);
     p.addParameter('backgroundIsTransparent', false, @islogical);
     p.addParameter('pdfFileName', '', @(x)(isempty(x)||(ischar(x))));
+    p.addParameter('psfLabel', '', @(x)(isempty(x)||(ischar(x))));
     p.parse(varargin{:});
 
     figureDir = p.Results.figureDir;
     figureType = p.Results.figureType;
     thePDFfileName = p.Results.pdfFileName;
+    thePSFLabel = p.Results.psfLabel;
     backgroundIsTransparent = p.Results.backgroundIsTransparent;
 
    
@@ -112,7 +114,11 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
 
     ax = theAxes{2,2};
     if (theOptimalStrehlRatio<0)
-        theTitle = sprintf('%s',  whichEye);
+        if (~isempty(thePSFLabel))
+            theTitle = sprintf('%s (%s)',  whichEye, thePSFLabel);
+        else
+            theTitle = sprintf('%s',  whichEye);
+        end
     else
         theTitle = sprintf('%s (Strehl ratio: %2.3f)',  whichEye, theOptimalStrehlRatio);
     end
