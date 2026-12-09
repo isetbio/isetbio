@@ -21,7 +21,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
     thePDFfileName = p.Results.pdfFileName;
     backgroundIsTransparent = p.Results.backgroundIsTransparent;
 
-    
+   
     ff = PublicationReadyPlotLib.figureComponents('2x2 standard figure', ...
         'darkScheme', p.Results.darkScheme);
     
@@ -56,7 +56,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
         xlabel(ax, 'defocus (D)');
         ylabel(ax, sprintf('oblique astigmatism (D)\n(optimal: %2.3fD)', theOptimalStrehlRatioDefocusAndAstigmatismDiopters(2)));
         axis(ax, 'square'); axis(ax, 'xy'); 
-        set(ax, 'CLim', [0 abs(theOptimalStrehlRatio)]);
+        set(ax, 'CLim', [0 1], 'XTick', -5:0.5:5, 'YTick', -5:0.5:5);
         colormap(ax, theLUT);
         colorbar(ax)
     end
@@ -76,7 +76,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
         xlabel(ax, 'vertical astigmatism (D)');
         ylabel(ax, sprintf('defocus (D)\n(optimal: %2.3fD)', theOptimalStrehlRatioDefocusAndAstigmatismDiopters(1)));
         axis(ax, 'square'); axis(ax, 'xy'); 
-        set(ax, 'CLim', [0 abs(theOptimalStrehlRatio)]);
+        set(ax, 'CLim', [0 1], 'XTick', -5:0.5:5, 'YTick', -5:0.5:5);
         colormap(ax, theLUT);
         colorbar(ax)
     end
@@ -96,7 +96,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
         xlabel(ax, 'oblique astigmatism (D)');
         ylabel(ax, sprintf('vertical astigmatism (D)\n(optimal: %2.3fD)', theOptimalStrehlRatioDefocusAndAstigmatismDiopters(3)));
         axis(ax, 'square'); axis(ax, 'xy'); 
-        set(ax, 'CLim', [0 abs(theOptimalStrehlRatio)]);
+        set(ax, 'CLim', [0 1], 'XTick', -5:0.5:5, 'YTick', -5:0.5:5);
         colormap(ax, theLUT);
         colorbar(ax)
     end
@@ -125,6 +125,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
 		'YLimsArcMin', YLimsArcMin, ...
 		'XTicksArcMin', XTicksArcMin, ... 
 		'YTicksArcMin', YTicksArcMin);
+    set(ax, 'CLim', [0 1]);
     colormap(ax, theLUT);
     colorbar(ax);
 
@@ -145,6 +146,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
     end
 
     thePDFfileName = fullfile(figureDir,thePDFfileName);
+   
     switch (figureType)
         case 'PNG'
             thePNGfileName = strrep(thePDFfileName, '.pdf', '.png');
@@ -156,6 +158,7 @@ function StrehlRatioAsAFunctionOfDefocusAndAstigmatism(...
         otherwise
             error('Unknown figure format: ''%s''.\n', figureType)
     end
+
 
     % The PSF alone
     ff = PublicationReadyPlotLib.figureComponents('1x1 standard very tall figure', ...
