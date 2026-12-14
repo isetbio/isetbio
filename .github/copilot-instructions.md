@@ -66,3 +66,13 @@ The same arrangement exists in ISETCam and ISET3D.
 
 Choose the smallest implementation consistent with nearby code. Ask before a
 choice that materially changes behavior, public API shape, or test expectations.
+
+## Open Work: Test Status Snapshot (2026-12-12)
+
+`docs/test-status-2026-12-12.md` records a full run of the ISETCam and ISETBio
+unit, tutorial, and example suites, plus a direct run of the 47 ISETBio
+scripts the smoke runners skip. Everything the runners execute passed. Of the
+skipped scripts, 19 ran to completion, 14 only exit early without ISET3d, 13
+failed, and 1 timed out. Read that file before working on skip markers or the
+failing scripts; its "Open items" list is the unfinished follow-up. Remove
+this section once those items are resolved.

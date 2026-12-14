@@ -1,0 +1,142 @@
+# Test status snapshot, 2026-12-12
+
+A one-time run of every ISETCam and ISETBio unit test, tutorial and example,
+plus a direct run of each ISETBio script the smoke runners skip. The open
+items at the end are what remains to be dealt with.
+
+## Setup
+
+- MATLAB R2025b, batch mode, path set with `tbUse('ISETBioCSFGenerator')`.
+- isetcam `main` at `111564fa`; isetbio `main` at `9888d7454`.
+- ISET3d was not on the path and the `rgcResources` ISETBio pref was not set.
+- Logs are in `local/testStatus_2026-12-12/` on the machine that ran this
+  (`local/` is git-ignored, so they are not in the repository).
+
+## Runner results
+
+| Suite | Passed | Failed | Skipped |
+| --- | --- | --- | --- |
+| ISETCam `ieUnitTest` | 215 | 0 | 0 |
+| ISETCam `ieTutorialTest` | 43 | 0 | 1 |
+| ISETCam `ieExampleTest` | 130 | 0 | 7 |
+| ISETBio `isetbioUnitTest` (core) | 101 | 0 | 0 |
+| ISETBio `isetbioUnitTest('full')` | 118 | 0 | 0 |
+| ISETBio `isetbioTutorialTest` | 50 | 0 | 24 |
+| ISETBio `isetbioExampleTest` | 36 | 0 | 23 |
+
+Nothing the runners execute fails. `'full'` only adds the `FullOnly` unit
+tests; the tutorial and example runners have no full mode, so it does not
+change which scripts are skipped.
+
+ISETCam skips: `gui/t_guiISETPref.m`, `data/s_daylights.m`,
+`development/s_sensorIRSimulation.m`, `development/s_spectraNatural.m`,
+`development/s_stereoFundamentals.m`, `gui/s_initFont.m`,
+`sensor/readrawsensor/s_Raw2ISET.m`, `sensor/s_sensorIMX490.m`. These were
+not run directly.
+
+## The 47 skipped ISETBio scripts, run directly
+
+Each was run in its own MATLAB process with a 15-minute limit, ignoring the
+skip marker and the runner's path exclusions.
+
+### Ran to completion (19)
+
+The slowest took 108 seconds, so run time is not a reason to skip these.
+
+Tutorials:
+
+- `mrgc/t_mRGCMosaicBasic.m`
+- `mrgc/t_mRGCMosaicCheckerBoardStimulus.m`
+- `mrgc/t_mRGCMosaicDynamicStimulus.m`
+- `mrgc/t_mRGCMosaicSynthesizeAtStage2.m`
+- `mrgc/t_mRGCMosaicSynthesizeAtStage3.m`
+- `mrgc/t_mRGCMosaicVisualize.m`
+- `mrgc/t_mRGCMosaicVisualizeWithOptics.m`
+- `data/t_data_daylights.m`
+- `data/t_data_rgcWatson.m`
+- `eyemovement/t_fixationalEyeMovementsAndConeMosaicVideo.m`
+- `outersegment/underDevelopment_os/t_osCurrentsVsLuminanceLevel.m`
+- `retinalshapes/t_retinalShapes2.m`
+
+Examples:
+
+- `conemosaic/s_cmEccentricities.m`
+- `conemosaic/s_cmRodIntrusion.m`
+- `fovealavascularzone/s_mosaicMask.m`
+- `mouse/s_mouseCones.m`
+- `quadratureFixation/s_cmQuad01.m`
+- `quadratureFixation/s_cmQuad03.m`
+- `retinalshapes/s_retinalShapes.m`
+
+"Ran to completion" means no error was thrown; the output was not inspected.
+Several of the mRGC tutorials say they need locally configured precomputed
+mRGC resources, yet ran here, so they may pass only on a machine that has
+those resources.
+
+### Not really exercised: need ISET3d (14)
+
+These return immediately when ISET3d is absent, so they finish without error
+but test nothing. Confirmed for `s_ISET3dcmosaic.m` ("ISET3d must be on your
+path"); assumed for the rest from their identical run time of about 15
+seconds.
+
+- `examples/iset3d/s_ISET3dcmosaic.m`, `s_cmosaicISET3d.m`
+- `examples/sceneEye/`: `s_cropWindowExample.m`, `s_eyeAccommodate.m`,
+  `s_eyeArizona.m`, `s_eyeDiffraction.m`, `s_eyeLeGrand.m`,
+  `s_eyeMovement3D.m`, `s_eyeNavarro.m`, `s_eyeRetinaDistance.m`,
+  `s_eyeStereo.m`, `s_retinaShape.m`, `s_schematicEyeModels.m`,
+  `s_vergenceAccomm.m`
+
+### Failed (13)
+
+| Script | Error | Cause |
+| --- | --- | --- |
+| `tutorials/sceneEye/t_eyeDoF.m`, `t_eyeFOV.m`, `t_eyeFocalDistance.m`, `t_eyeIntro.m` | `Unrecognized function or variable 'piDockerExists'` | ISET3d not on the path |
+| `tutorials/mrgc/t_mRGCMosaicBasicComputation.m`, `t_mRGCMosaicInspect.m`, `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m` | `You need to add the 'rgcResources' field in your isetbio prefs` (from `rgcResources:13`) | Machine-specific paths not added in `ganglioncells/+RGCMosaicConstructor/+helper/+utils/generateLocalPrefs.m` |
+| `tutorials/mrgc/t_mRGCMosaicSynthesizeAtStage1.m` | Cannot find `data/datafiles/rgc/lattices/right_eye_midget_ganglion_cells_64deg_mosaic_progress.mat` | File is over 100 MB and not in the repository, as the script's skip note says |
+| `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMTimeSampling.m` (line 54), `t_fixationalEyeMovementsToIsomerizations.m` (line 96) | `Undefined function 'coneMosaicHex'` | Stale: `coneMosaicHex` has been removed |
+| `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMConeSampling.m` | `Unrecognized method, property, or field 'patternSampleSize' for class 'cMosaic'` (in `computeForConeMosaic:65`) | Stale: written for the old mosaic class |
+| `examples/optics/s_opticsMarimontWandell.m` | `Computed psf is not sufficiently real` (line 152) | Not diagnosed; looks like a real bug |
+| `tutorials/cmosaic/t_customHumanConeMosaicsBasedOnAOmeasurements.m` | `Invalid argument at position 1. Value must be of type cell or be convertible to cell.` (in `cell2mat:24`) | Not diagnosed; looks like a real bug |
+
+### Timed out (1)
+
+`examples/library/s_mosaicLibrary.m` generates a library of cone mosaics and
+saves them into `data/datafiles/cones/`. It wrote 26 files (62 MB) in about 7
+minutes and was still building the final 18 x 18 degree mosaic at the
+15-minute limit. It is a data generator, not a demo, so the skip is correct.
+The generated files were deleted after the run.
+
+## Open items
+
+1. Decide whether to remove `% SkipFile` from the 19 scripts that ran to
+   completion. Check first whether the mRGC ones depend on resources that
+   only some machines have.
+2. Diagnose `s_opticsMarimontWandell.m` and
+   `t_customHumanConeMosaicsBasedOnAOmeasurements.m`.
+3. Set the `rgcResources` pref on this machine and rerun the three mRGC
+   tutorials that need it.
+4. Put ISET3d on the path (with its Docker setup) and rerun the 4 sceneEye
+   tutorials and the 14 examples that currently exit early.
+5. Update or retire the three tutorials under
+   `underDevelopmentReplaceConeMosaicHex`.
+6. Not done at all: the `isetvalidate` suite, and a direct run of the 8
+   skipped ISETCam scripts.
+7. Runner observations from the ISETCam run: the `ieExampleTest` MATLAB
+   process exited with status 1 after a completed, all-passing run (cause not
+   found), and `ieRunTutorialExampleTests` does not restore MATLAB's working
+   directory, which one example leaves changed to `isetcam/local`.
+
+## Rerunning a skipped script
+
+The runners honor `% SkipFile` even with `'selection'` (not verified here;
+the direct runs bypassed the runner), so run a skipped script by name from
+its own directory:
+
+```matlab
+tbUse('ISETBioCSFGenerator');
+cd(fullfile(isetbioRootPath,'examples','optics'));
+s_opticsMarimontWandell
+```
+
+The loop used for this snapshot is `run_skipped.sh` in the log directory.
