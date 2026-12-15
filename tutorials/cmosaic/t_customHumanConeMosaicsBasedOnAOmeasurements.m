@@ -282,6 +282,18 @@ function [theConeMosaicData, mosaicMetaData, ZernikeData] = ...
             mosaicMetaData.axialLengthMM = paramValues{iLine};
         end
 
+        % NOTE (12/15/26): Possible bug, needs careful thought before it
+        % is changed. The meridian is stored here in the field 'meridian',
+        % but the two places that decide whether to flip the sign of the
+        % x-coordinate (below in this function, and in
+        % generateISETBioConeMosaic) test the field 'horizontalMeridian'.
+        % That field is never set, so it is always empty and the flip
+        % never happens. For the AO001R_Nasal_v1.csv data used here this
+        % does not matter, because all three mosaics are OD/Nasal and the
+        % flip applies only to OD/Temporal and OS/Nasal. For data from
+        % either of those cases the mosaic would not be flipped. Whether
+        % storing the value in 'horizontalMeridian' is the right fix
+        % depends on how the Sabesan lab encodes horizontal position.
         if (find(strcmpi(paramNames{iLine},'meridian')))
             mosaicMetaData.meridian = paramValues{iLine};
         end
@@ -289,7 +301,7 @@ function [theConeMosaicData, mosaicMetaData, ZernikeData] = ...
         if (find(strcmpi(paramNames{iLine},'eccentricity (x,y) (deg)')))
             tmp = paramValues{iLine};
             idx = strfind(tmp, ',');
-            tmp = cell2mat(tmp);
+            tmp = char(tmp);
             mosaicMetaData.xyEccDegs(1) = str2double(tmp(2:idx-1));
             mosaicMetaData.xyEccDegs(2) = str2double(tmp(idx+1:numel(tmp)-1));
         end
@@ -297,7 +309,7 @@ function [theConeMosaicData, mosaicMetaData, ZernikeData] = ...
         if (find(strcmpi(paramNames{iLine},'eccentricity (x,y) (mm)')))
             tmp = paramValues{iLine};
             idx = strfind(tmp, ',');
-            tmp = cell2mat(tmp);
+            tmp = char(tmp);
             mosaicMetaData.xyEccMMs(1) = str2double(tmp(2:idx-1));
             mosaicMetaData.xyEccMMs(2) = str2double(tmp(idx+1:numel(tmp)-1));
         end
@@ -305,26 +317,26 @@ function [theConeMosaicData, mosaicMetaData, ZernikeData] = ...
         if (find(strcmpi(paramNames{iLine},'fov (mm)')))
             tmp = paramValues{iLine};
             idx = strfind(tmp, 'x');
-            tmp = cell2mat(tmp);
+            tmp = char(tmp);
             mosaicMetaData.fovMM(1) = str2double(tmp(1:idx-1));
             mosaicMetaData.fovMM(2) = str2double(tmp(idx+1:numel(tmp)));
         end
 
 
         if (find(strcmpi(paramNames{iLine},'retinal maginification factor (microns/deg)')))
-            mosaicMetaData.retinalMagnificationMicronsPerDegree = str2double(cell2mat(paramValues{iLine}));
+            mosaicMetaData.retinalMagnificationMicronsPerDegree = str2double(paramValues{iLine});
         end
 
         if (find(strcmpi(paramNames{iLine}, 'zernike coeffs pupil diameter (mm)')))
-            mosaicMetaData.ZernikeCoeffPupilDiameterMM = str2double(cell2mat(paramValues{iLine}));
+            mosaicMetaData.ZernikeCoeffPupilDiameterMM = str2double(paramValues{iLine});
         end
 
         if (find(strcmpi(paramNames{iLine}, 'zernike coeffs measured wavelength (nm)')))
-            mosaicMetaData.ZernikeCoeffMeasuredWavelengthNM = str2double(cell2mat(paramValues{iLine}));
+            mosaicMetaData.ZernikeCoeffMeasuredWavelengthNM = str2double(paramValues{iLine});
         end
 
         if (find(strcmpi(paramNames{iLine}, 'zernike coeffs optimized wavelength (nm)')))
-            mosaicMetaData.ZernikeCoeffOptimizeddWavelengthNM = str2double(cell2mat(paramValues{iLine}));
+            mosaicMetaData.ZernikeCoeffOptimizeddWavelengthNM = str2double(paramValues{iLine});
         end
 
      end % for iLine

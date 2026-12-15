@@ -97,7 +97,7 @@ seconds.
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMTimeSampling.m` (line 54), `t_fixationalEyeMovementsToIsomerizations.m` (line 96) | `Undefined function 'coneMosaicHex'` | Stale: `coneMosaicHex` has been removed |
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMConeSampling.m` | `Unrecognized method, property, or field 'patternSampleSize' for class 'cMosaic'` (in `computeForConeMosaic:65`) | Stale: written for the old mosaic class |
 | `examples/optics/s_opticsMarimontWandell.m` | `Computed psf is not sufficiently real` (line 152) | Not diagnosed; looks like a real bug. Fixed 2026-12-15; see Updates |
-| `tutorials/cmosaic/t_customHumanConeMosaicsBasedOnAOmeasurements.m` | `Invalid argument at position 1. Value must be of type cell or be convertible to cell.` (in `cell2mat:24`) | Not diagnosed; looks like a real bug |
+| `tutorials/cmosaic/t_customHumanConeMosaicsBasedOnAOmeasurements.m` | `Invalid argument at position 1. Value must be of type cell or be convertible to cell.` (in `cell2mat:24`) | Not diagnosed; looks like a real bug. Fixed 2026-12-15; see Updates |
 
 ### Timed out (1)
 
@@ -112,9 +112,10 @@ The generated files were deleted after the run.
 1. Decide whether to remove `% SkipFile` from the 19 scripts that ran to
    completion. Check first whether the mRGC ones depend on resources that
    only some machines have.
-2. Diagnose `t_customHumanConeMosaicsBasedOnAOmeasurements.m`.
-   `s_opticsMarimontWandell.m` was fixed 2026-12-15 (see Updates) and still
-   carries `% SkipFile`, so it joins the scripts of item 1.
+2. Done 2026-12-15 (see Updates): `s_opticsMarimontWandell.m` and
+   `t_customHumanConeMosaicsBasedOnAOmeasurements.m` are fixed. Both still
+   carry `% SkipFile`, so they join the scripts of item 1. Still open: the
+   meridian field question in the second one, described in Updates.
 3. Done 2026-12-15 (see Updates): the three mRGC tutorials that needed the
    `rgcResources` pref now run without it. They still carry `% SkipFile`, so
    they join the 19 scripts of item 1.
@@ -153,7 +154,23 @@ The sections above record the 2026-12-12 run and are not rewritten.
   The script now uses `'human mw'` and reports that the current and original
   PSF methods agree to numerical precision.
 
-After these updates 9 scripts fail and 23 run to completion.
+- 2026-12-15: `tutorials/cmosaic/t_customHumanConeMosaicsBasedOnAOmeasurements.m`
+  fixed and runs to completion in about 32 seconds (same setup as above;
+  figure not inspected). It called `cell2mat` on string values read from
+  the CSV file, which current MATLAB rejects because the input is not a
+  cell. Those calls now use `char` or pass the string straight to
+  `str2double`.
+
+  Not fixed, and flagged with a comment in the tutorial: the parser stores
+  the meridian in the field `meridian`, but the two tests that decide
+  whether to flip the sign of the x-coordinate read `horizontalMeridian`,
+  which is never set. The flip therefore never happens. The shipped data
+  (`AO001R_Nasal_v1.csv`, all OD/Nasal) do not call for a flip, so the
+  result is unaffected, but OD/Temporal or OS/Nasal data would not be
+  flipped. The right fix depends on how the Sabesan lab encodes horizontal
+  position and needs a decision from someone who knows that data.
+
+After these updates 8 scripts fail and 24 run to completion.
 
 Found while diagnosing, not acted on: the PSF from `oiCreate('human')` peaks
 about one sample (0.6 um) off the center sample, because the Thibos mean
