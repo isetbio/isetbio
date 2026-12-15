@@ -92,7 +92,7 @@ seconds.
 | Script | Error | Cause |
 | --- | --- | --- |
 | `tutorials/sceneEye/t_eyeDoF.m`, `t_eyeFOV.m`, `t_eyeFocalDistance.m`, `t_eyeIntro.m` | `Unrecognized function or variable 'piDockerExists'` | ISET3d not on the path |
-| `tutorials/mrgc/t_mRGCMosaicBasicComputation.m`, `t_mRGCMosaicInspect.m`, `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m` | `You need to add the 'rgcResources' field in your isetbio prefs` (from `rgcResources:13`) | Machine-specific paths not added in `ganglioncells/+RGCMosaicConstructor/+helper/+utils/generateLocalPrefs.m` |
+| `tutorials/mrgc/t_mRGCMosaicBasicComputation.m`, `t_mRGCMosaicInspect.m`, `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m` | `You need to add the 'rgcResources' field in your isetbio prefs` (from `rgcResources:13`) | Machine-specific paths not added in `ganglioncells/+RGCMosaicConstructor/+helper/+utils/generateLocalPrefs.m`. Fixed 2026-12-15; see Updates |
 | `tutorials/mrgc/t_mRGCMosaicSynthesizeAtStage1.m` | Cannot find `data/datafiles/rgc/lattices/right_eye_midget_ganglion_cells_64deg_mosaic_progress.mat` | File is over 100 MB and not in the repository, as the script's skip note says |
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMTimeSampling.m` (line 54), `t_fixationalEyeMovementsToIsomerizations.m` (line 96) | `Undefined function 'coneMosaicHex'` | Stale: `coneMosaicHex` has been removed |
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMConeSampling.m` | `Unrecognized method, property, or field 'patternSampleSize' for class 'cMosaic'` (in `computeForConeMosaic:65`) | Stale: written for the old mosaic class |
@@ -114,8 +114,9 @@ The generated files were deleted after the run.
    only some machines have.
 2. Diagnose `s_opticsMarimontWandell.m` and
    `t_customHumanConeMosaicsBasedOnAOmeasurements.m`.
-3. Set the `rgcResources` pref on this machine and rerun the three mRGC
-   tutorials that need it.
+3. Done 2026-12-15 (see Updates): the three mRGC tutorials that needed the
+   `rgcResources` pref now run without it. They still carry `% SkipFile`, so
+   they join the 19 scripts of item 1.
 4. Put ISET3d on the path (with its Docker setup) and rerun the 4 sceneEye
    tutorials and the 14 examples that currently exit early.
 5. Update or retire the three tutorials under
@@ -126,6 +127,22 @@ The generated files were deleted after the run.
    process exited with status 1 after a completed, all-passing run (cause not
    found), and `ieRunTutorialExampleTests` does not restore MATLAB's working
    directory, which one example leaves changed to `isetcam/local`.
+
+## Updates since the snapshot
+
+The sections above record the 2026-12-12 run and are not rewritten.
+
+- 2026-12-15: `RGCMosaicConstructor.helper.utils.rgcResources` no longer
+  errors when the isetbio prefs have no `rgcResources` field. It falls back
+  to the same defaults it already used for non-absolute paths, writing under
+  the git-ignored `local/rgcResources/`. It still errors when there are no
+  isetbio prefs at all. With that change
+  `tutorials/mrgc/t_mRGCMosaicBasicComputation.m`, `t_mRGCMosaicInspect.m`
+  and `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m` ran to completion
+  (MATLAB R2026a, a different machine from the snapshot, `rgcResources` pref
+  not set; output not inspected). The pref was needed only to choose where
+  figure PDFs are written. That leaves 10 failed scripts, and 22 that run to
+  completion.
 
 ## Rerunning a skipped script
 

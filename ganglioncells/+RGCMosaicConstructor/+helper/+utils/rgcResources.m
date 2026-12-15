@@ -8,12 +8,13 @@ function theRGCresources = rgcResources()
         error(errorString);
     end
         
-    if (~isfield(p, 'rgcResources'))
-        errorString = sprintf('\nYou need to add the ''rgcResources'' field in your isetbio prefs.\nEdit ''isetbio/ganglioncells/+RGCMosaicConstructor/+helper/+utils/generateLocalPrefs.m'' and add specific paths for YOUR_COMPUTER_NAME.');
-        error(errorString);
+    % With no 'rgcResources' field, start from an empty struct so that the
+    % output directories below get their defaults under isetbio's local/.
+    if (isfield(p, 'rgcResources')) && (isstruct(p.rgcResources))
+        theRGCresources = p.rgcResources;
+    else
+        theRGCresources = struct();
     end
-
-    theRGCresources = p.rgcResources;
 
     % Output directories must be absolute. A relative value (such as the
     % 'FullPathTo...' placeholder that generateLocalPrefs used to default to)
