@@ -96,7 +96,7 @@ seconds.
 | `tutorials/mrgc/t_mRGCMosaicSynthesizeAtStage1.m` | Cannot find `data/datafiles/rgc/lattices/right_eye_midget_ganglion_cells_64deg_mosaic_progress.mat` | File is over 100 MB and not in the repository, as the script's skip note says |
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMTimeSampling.m` (line 54), `t_fixationalEyeMovementsToIsomerizations.m` (line 96) | `Undefined function 'coneMosaicHex'` | Stale: `coneMosaicHex` has been removed |
 | `tutorials/eyemovement/underDevelopmentReplaceConeMosaicHex/t_fixationalEMConeSampling.m` | `Unrecognized method, property, or field 'patternSampleSize' for class 'cMosaic'` (in `computeForConeMosaic:65`) | Stale: written for the old mosaic class |
-| `examples/optics/s_opticsMarimontWandell.m` | `Computed psf is not sufficiently real` (line 152) | Not diagnosed; looks like a real bug |
+| `examples/optics/s_opticsMarimontWandell.m` | `Computed psf is not sufficiently real` (line 152) | Not diagnosed; looks like a real bug. Fixed 2026-12-15; see Updates |
 | `tutorials/cmosaic/t_customHumanConeMosaicsBasedOnAOmeasurements.m` | `Invalid argument at position 1. Value must be of type cell or be convertible to cell.` (in `cell2mat:24`) | Not diagnosed; looks like a real bug |
 
 ### Timed out (1)
@@ -112,8 +112,9 @@ The generated files were deleted after the run.
 1. Decide whether to remove `% SkipFile` from the 19 scripts that ran to
    completion. Check first whether the mRGC ones depend on resources that
    only some machines have.
-2. Diagnose `s_opticsMarimontWandell.m` and
-   `t_customHumanConeMosaicsBasedOnAOmeasurements.m`.
+2. Diagnose `t_customHumanConeMosaicsBasedOnAOmeasurements.m`.
+   `s_opticsMarimontWandell.m` was fixed 2026-12-15 (see Updates) and still
+   carries `% SkipFile`, so it joins the scripts of item 1.
 3. Done 2026-12-15 (see Updates): the three mRGC tutorials that needed the
    `rgcResources` pref now run without it. They still carry `% SkipFile`, so
    they join the 19 scripts of item 1.
@@ -141,8 +142,24 @@ The sections above record the 2026-12-12 run and are not rewritten.
   and `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m` ran to completion
   (MATLAB R2026a, a different machine from the snapshot, `rgcResources` pref
   not set; output not inspected). The pref was needed only to choose where
-  figure PDFs are written. That leaves 10 failed scripts, and 22 that run to
-  completion.
+  figure PDFs are written.
+- 2026-12-15: `examples/optics/s_opticsMarimontWandell.m` fixed and runs to
+  completion (same setup as above; figures not inspected). The failure was
+  in the script, not the optics code. It applied `fftshift` twice to the
+  OTF, which leaves DC off by one sample when the sample count is odd. It
+  also called `oiCreate('human')`, which since 2023 returns Thibos wavefront
+  optics rather than Marimont-Wandell, and it assumed that
+  `opticsGet(optics,'psf data')` clips negative values, which it does not.
+  The script now uses `'human mw'` and reports that the current and original
+  PSF methods agree to numerical precision.
+
+After these updates 9 scripts fail and 23 run to completion.
+
+Found while diagnosing, not acted on: the PSF from `oiCreate('human')` peaks
+about one sample (0.6 um) off the center sample, because the Thibos mean
+Zernike coefficients for a 3 mm pupil have nonzero tip and tilt. The
+wavefront code itself centers correctly: with zero coefficients the PSF is
+centered and symmetric.
 
 ## Rerunning a skipped script
 
