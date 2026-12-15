@@ -76,3 +76,55 @@ skipped scripts, 19 ran to completion, 14 only exit early without ISET3d, 13
 failed, and 1 timed out. Read that file before working on skip markers or the
 failing scripts; its "Open items" list is the unfinished follow-up. Remove
 this section once those items are resolved.
+
+Those counts are as of 2026-12-12. Fixes made on 2026-12-15 are listed in the
+file's "Updates since the snapshot" section; after them 24 of the skipped
+scripts run to completion and 8 fail. All still carry `% SkipFile`.
+
+## Open Decision: A 'full' Mode for Tutorial and Example Runs (2026-12-15)
+
+Undecided, nothing implemented. The question is whether scripts that now run
+but are marked `% SkipFile` should run only in a 'full' pass, the way
+`FullOnly` unit tests do. Do not implement this without asking.
+
+Current behavior:
+
+- `isetbioUnitTest('full')` adds tests whose name contains `FullOnly`; core
+  mode drops them. This is a filename convention.
+- `isetbioTutorialTest` and `isetbioExampleTest` have no mode. They accept
+  only one name-value pair, `'selection'` or `'start'`, and pass a config to
+  ISETCam's `ieRunTutorialExampleTests`. That engine skips a file whose path
+  matches a pattern, or whose source has a `% SkipFile` marker.
+
+Proposed design, needing no ISETCam change:
+
+1. Add a mode option to both ISETBio runners, such as
+   `isetbioTutorialTest('mode','full')`, with core as the default. Extend the
+   argument parser so `'mode'` can be combined with `'selection'` or `'start'`.
+2. Mark full-only scripts with a new comment marker, such as `% FullOnly`, in
+   place of `% SkipFile`. Use a marker, not a filename, so tutorials that
+   others call by name are not renamed.
+3. In core mode, pass the engine's existing but unused `conditionalSkipFcn`
+   config field a function that skips files carrying the marker. In full
+   mode, pass none.
+
+Known limits:
+
+- Path-pattern skips are applied before any marker is read. Scripts under
+  `data/`, `underDevelopment`, `development`, or `library` stay skipped in
+  every mode unless they are moved or the mode also relaxes the patterns.
+  Among the runnable scripts this covers `tutorials/data/t_data_daylights.m`,
+  `tutorials/data/t_data_rgcWatson.m`, and
+  `tutorials/outersegment/underDevelopment_os/t_osCurrentsVsLuminanceLevel.m`.
+- The mode option changes the runners' calling convention. Existing calls
+  would keep working.
+
+Still to decide:
+
+- Whether to do this at all, or simply remove `% SkipFile` from scripts that
+  run.
+- Which of the 24 runnable scripts become full-only and which run every time.
+  The suggestion on the table was full-only for the mRGC tutorials, as the
+  heaviest, and every-time for the rest.
+
+Remove this section once the decision is made and acted on.
