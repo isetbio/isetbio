@@ -92,30 +92,35 @@ switch (computerInfo.localHostName)
 end
 
 % RGC mosaic resources URLpath
-if (~isempty(dropboxValidationRootDirPath))
-    rgcResourcesRootDir = fullfile(dropboxValidationRootDirPath, 'IBIO_rgcMosaicResources');
-else
-    rgcResourcesRootDir = '';
-end
-
-% Directory where all the mosaic generation intermediate data will be stored
-% Probably you should customize this
-rgcIntermediateDataDir = fullfile(rgcResourcesRootDir,'IBIO_rgcMosaicResources/someuser/intermediateFiles/ONcenterMidgetRGCmosaics');
-
-% Directory where all generated figures will be saved
-% Probably you should customize this
-rgcFigurePDFsDir = fullfile(rgcResourcesRootDir,'ManuscriptSupportMaterials/someuser/PLOS2024/figures');
-
-% Will the code stop and ask if it is OK to generate a missing directory
-rgcQueryUserBeforeGeneratingMissingDir = false;
-
-% Generate the rgcResources struct
-rgcResources = struct(...
-    'method', 'localFile', ...
-    'intermediateDataDir', rgcIntermediateDataDir, ...
-    'figurePDFsDir', rgcFigurePDFsDir, ...
-    'queryUserBeforeGeneratingMissingDir', rgcQueryUserBeforeGeneratingMissingDir ...
-    );
+%
+% You can uncomment and customize this, then add rgcResources to the struct
+% at the end, if want to override the defaults (which go into the 'local'
+% dir of the isetbio tree.
+%
+% if (~isempty(dropboxValidationRootDirPath))
+%     rgcResourcesRootDir = fullfile(dropboxValidationRootDirPath, 'IBIO_rgcMosaicResources');
+% else
+%     rgcResourcesRootDir = '';
+% end
+% 
+% % Directory where all the mosaic generation intermediate data will be stored
+% % Probably you should customize this
+% rgcIntermediateDataDir = fullfile(rgcResourcesRootDir,'IBIO_rgcMosaicResources/someuser/intermediateFiles/ONcenterMidgetRGCmosaics');
+% 
+% % Directory where all generated figures will be saved
+% % Probably you should customize this
+% rgcFigurePDFsDir = fullfile(rgcResourcesRootDir,'ManuscriptSupportMaterials/someuser/PLOS2024/figures');
+% 
+% % Will the code stop and ask if it is OK to generate a missing directory
+% rgcQueryUserBeforeGeneratingMissingDir = false;
+% 
+% % Generate the rgcResources struct
+% rgcResources = struct(...
+%     'method', 'localFile', ...
+%     'intermediateDataDir', rgcIntermediateDataDir, ...
+%     'figurePDFsDir', rgcFigurePDFsDir, ...
+%     'queryUserBeforeGeneratingMissingDir', rgcQueryUserBeforeGeneratingMissingDir ...
+%     );
 %  'rgcResources', struct('method', 'localFile', 'URLpath', rgcDropboxURLpath), ...
 
 if (exist('isetvalidateRootPath','file'))
@@ -138,11 +143,11 @@ p = struct(...
     'useRemoteDataToolbox', false, ...
     'remoteDataToolboxConfig', '', ...
     'githubRepoURL', 'http://isetbio.github.io/isetbio', ...
-    'rgcResources', rgcResources, ...
     'generateGroundTruthDataIfNotFound', true, ...
     'listingScript', listingScript, ...
     'coreListingScript', '', ...
     'numericTolerance', 1e-11);
+%'rgcResources', rgcResources, ...
 
 % Add to the path the Dropbox Validation RootDir location
 addpath(genpath(p.alternateFullDataDir));
