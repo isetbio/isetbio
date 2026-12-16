@@ -1,6 +1,6 @@
 function t_mRGCMosaicInspect(options)
 % Visualize prebaked mRGCMosaics and the cone pooling maps of individual cells
-% SkipFile
+% SkipUnlessFull
 %
 % Description:
 %    Demonstrates the following:

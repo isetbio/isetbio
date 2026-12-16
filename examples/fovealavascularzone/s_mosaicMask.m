@@ -1,5 +1,4 @@
 %% Mask out specific cones
-% SkipFile
 %
 % Work with David to create a simple function that masks (zeros out?) 
 % specific functions, perhaps defined as a spatial mask over the cone

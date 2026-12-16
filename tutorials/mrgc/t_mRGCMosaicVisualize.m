@@ -3,7 +3,7 @@ function t_mRGCMosaicVisualize(options)
 %
 
 % Requires locally configured precomputed mRGC resources.
-% SkipFile
+% SkipUnlessFull
 % Description:
 %    Demonstrates
 %        - how to visualize different aspects

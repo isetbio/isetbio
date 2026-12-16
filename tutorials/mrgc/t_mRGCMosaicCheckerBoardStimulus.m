@@ -2,7 +2,7 @@ function t_mRGCMosaicCheckerBoardStimulus(options)
 % Compute the response of an mRGCmosaic to a checkerboard stimulus
 %
 % Requires locally configured precomputed mRGC resources.
-% SkipFile
+% SkipUnlessFull
 %
 % History:    
 %    7/26/2026 NPC  Modernized it

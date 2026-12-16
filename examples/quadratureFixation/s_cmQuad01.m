@@ -1,7 +1,5 @@
 %% Show the basic quadrature calculation
 %
-% SkipFile
-%
 % These are all for the circular shift case, just checking the logic.
 %
 % Main conclusions:

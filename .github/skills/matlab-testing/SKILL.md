@@ -68,6 +68,28 @@ comment anywhere in the file:
 Use it sparingly and remove it when routine execution becomes practical. The
 legacy `% UTTBSkip` marker remains compatible but new work uses `% SkipFile`.
 
+A script that works but is too heavy for routine runs carries this marker
+instead:
+
+```matlab
+% SkipUnlessFull
+```
+
+The runners skip it in core mode, the default, and run it in full mode.
+`'mode'` can be combined with `'selection'` or `'start'`:
+
+```matlab
+tutorialRun = isetbioTutorialTest('mode','full');
+run = isetbioTutorialTest('mode','full','start','t_cMosaicBasic');
+```
+
+Naming a marked script with `'selection'` runs it without `'mode','full'`.
+`% SkipFile` is not overridden by `'selection'` or by full mode. Scripts
+under `data/`, `underDevelopment`, `development`, or `library` are excluded
+by path and are never run by the runners, whatever their marker or the mode.
+The mRGC tutorials are the current `% SkipUnlessFull` scripts. The mode and
+marker are implemented in ISETCam's `ieRunTutorialExampleTests`.
+
 Runs save `checkpoint.mat`, `progress.log`, and `planned-files.txt` below a
 timestamped directory in `local/`. Report a completed or interrupted run with:
 

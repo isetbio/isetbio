@@ -1,7 +1,5 @@
 % s_OpticsMarimontWandell
 %
-% SkipFile
-%
 % Description:
 %    This script shows the Marimont-Wandell OTF and corresponding PSF.
 %    It also compares the original way that isetbio computed the psf from

@@ -1,6 +1,6 @@
 function t_mRGCMosaicVisualizeWithOptics(options)
 % Visualize a prebaked mRGC mosaic and the optics used for its synthesis
-% SkipFile
+% SkipUnlessFull
 %
 % Description:
 %   Demonstrates how to interactively load one of the available prebaked mRGC 

@@ -172,6 +172,48 @@ The sections above record the 2026-12-12 run and are not rewritten.
 
 After these updates 8 scripts fail and 24 run to completion.
 
+- 2026-12-16: the tutorial and example runners gained a full mode, and the
+  24 runnable scripts were re-marked. This settles open items 1 to 3 apart
+  from the meridian question in item 2.
+
+  `isetbioTutorialTest('mode','full')` and `isetbioExampleTest('mode','full')`
+  run scripts whose source has the comment marker `% SkipUnlessFull`; the
+  default core mode skips them. Naming such a script with `'selection'` also
+  runs it. `% SkipFile` and the path exclusions hold in every mode. The mode
+  and marker are implemented in ISETCam's `ieRunTutorialExampleTests`, so
+  `ieTutorialTest` and `ieExampleTest` accept the same option.
+
+  The 24 scripts:
+
+  - `% SkipUnlessFull` (10): the mRGC tutorials `t_mRGCMosaicBasic.m`,
+    `t_mRGCMosaicBasicComputation.m`, `t_mRGCMosaicCheckerBoardStimulus.m`,
+    `t_mRGCMosaicDynamicStimulus.m`, `t_mRGCMosaicInspect.m`,
+    `t_mRGCMosaicSynthesizeAtStage2.m`, `t_mRGCMosaicSynthesizeAtStage3.m`,
+    `t_mRGCMosaicVisualize.m`, `t_mRGCMosaicVisualizeWithOptics.m`, and
+    `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m`.
+  - Marker removed, run every time (10):
+    `t_fixationalEyeMovementsAndConeMosaicVideo.m`, `t_retinalShapes2.m`,
+    `t_customHumanConeMosaicsBasedOnAOmeasurements.m`, `s_cmEccentricities.m`,
+    `s_cmRodIntrusion.m`, `s_mosaicMask.m`, `s_cmQuad01.m`, `s_cmQuad03.m`,
+    `s_retinalShapes.m`, and `s_opticsMarimontWandell.m`.
+  - Still excluded by path in every mode (3): `t_data_daylights.m`,
+    `t_data_rgcWatson.m`, and `t_osCurrentsVsLuminanceLevel.m`.
+  - `% SkipFile` kept (1): `examples/mouse/s_mouseCones.m`. Its header says
+    to keep it out of the automated run until the mouse optics are
+    revisited.
+
+  Runner results after the change (MATLAB R2026a,
+  `tbUse('ISETBioCSFGenerator')`, ISET3d not on the path):
+
+  | Suite | Passed | Failed | Skipped |
+  | --- | --- | --- | --- |
+  | `isetbioTutorialTest('mode','full')` | 63 | 0 | 11 |
+  | `isetbioExampleTest` (core) | 43 | 0 | 16 |
+
+  Not run: the tutorials in core mode, where the 10 mRGC tutorials would be
+  skipped as well, and the examples in full mode, which has no
+  `% SkipUnlessFull` scripts and so matches core.
+
 Found while diagnosing, not acted on: the PSF from `oiCreate('human')` peaks
 about one sample (0.6 um) off the center sample, because the Thibos mean
 Zernike coefficients for a 3 mm pupil have nonzero tip and tilt. The
@@ -180,9 +222,9 @@ centered and symmetric.
 
 ## Rerunning a skipped script
 
-The runners honor `% SkipFile` even with `'selection'` (not verified here;
-the direct runs bypassed the runner), so run a skipped script by name from
-its own directory:
+The runners honor `% SkipFile` even with `'selection'`, so run a script
+marked that way by name from its own directory. A script marked
+`% SkipUnlessFull` can instead be run with `'selection'` or `'mode','full'`.
 
 ```matlab
 tbUse('ISETBioCSFGenerator');

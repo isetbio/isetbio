@@ -1,5 +1,4 @@
 % s_coneEccentricities
-% SkipFile
 % 
 % Estimate the cone apertures as a function of eccentricity.
 % Uses the cMosaic

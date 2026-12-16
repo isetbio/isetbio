@@ -1,5 +1,4 @@
 % Demo usage of rodIntrusionAdjustedConeAperture flag in new @cMosaic object
-% SkipFile
 %
 % Description:
 %    Shows how to generate @cMosaics in which the cone aperture takes into

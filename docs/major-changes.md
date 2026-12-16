@@ -3,6 +3,24 @@
 This document summarizes changes affecting public APIs, compatibility, or major
 implementation paths.
 
+## 2026-12: Full Mode for Tutorial and Example Runs
+
+`isetbioTutorialTest` and `isetbioExampleTest` accept `'mode'`, either
+`'core'` (the default) or `'full'`, alone or with `'selection'` or `'start'`.
+A script whose source has the comment marker `% SkipUnlessFull` is skipped in
+core mode and run in full mode, or when named with `'selection'`. Scripts
+marked `% SkipFile`, or under an excluded directory, are skipped in every
+mode. Existing calls behave as before.
+
+The option and marker are implemented in ISETCam's
+`ieRunTutorialExampleTests`, which now also parses the runners' options, so
+this needs an ISETCam from 2026-12-16 or later. `ieTutorialTest` and
+`ieExampleTest` accept the same option.
+
+Ten mRGC tutorials carry `% SkipUnlessFull`. Ten other scripts that were
+marked `% SkipFile` but run correctly had the marker removed and now run in
+every pass.
+
 ## 2026-08: Retinal Mosaic Data Moved to the Stanford Digital Repository
 
 The large retinal data files are no longer stored in the repository. They are

@@ -3,7 +3,7 @@ function t_mRGCMosaicDynamicStimulus(options)
 %
 
 % Requires locally configured precomputed mRGC resources.
-% SkipFile
+% SkipUnlessFull
 % Description:
 %    Demonstrates
 %        - how to select one of the pre-computed midget RGC mosaics,

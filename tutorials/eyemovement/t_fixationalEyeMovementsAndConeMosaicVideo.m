@@ -22,10 +22,6 @@ function t_fixationalEyeMovementsAndConeMosaicVideo
 %    07/18/18  jnm  Formatting
 %    06/21/26  BW   Shorten the video and use the modernized video method.
 
-%
-% SkipFile
-%
-
 %%
 ieInit;
 

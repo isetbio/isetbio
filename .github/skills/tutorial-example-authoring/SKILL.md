@@ -44,6 +44,11 @@ toolboxes, deliberate interaction, unusual expense, or a documented known
 failure. State the reason nearby. New and repaired files should use the
 canonical marker, not `% UTTBSkip`.
 
+For a script that runs correctly but is too heavy for routine runs, use
+`% SkipUnlessFull` instead. It is skipped by default and run by
+`isetbioTutorialTest('mode','full')` or `isetbioExampleTest('mode','full')`,
+or when named with `'selection'`.
+
 Publish tutorials or examples with the ISETCam-provided utilities:
 
 ```matlab

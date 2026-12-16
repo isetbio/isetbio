@@ -4,8 +4,6 @@
 % See also
 %   t_cones*
 %
-% SkipFile
-%
 
 %% Initialize and clear
 ieInit;

@@ -1,6 +1,6 @@
 function t_mRGCMosaicBasicComputation(options)
 % Perform a basic computation with a prebaked mGC mosaic
-% SkipFile
+% SkipUnlessFull
 %
 % Description:
 %    Demonstrates the following:
