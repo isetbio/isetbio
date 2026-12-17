@@ -371,7 +371,7 @@ classdef mRGCMosaic < handle
 
     % Static methods
     methods (Static)
-        % Method to list available prebaked mRGCMosaics
+        % Method to list prebaked mRGCMosaics
         [themRGCmosaicFileNames, prebakedMRGCMosaicDir] = listPrebakedMosaics(varargin);
 
         % Method to load a prebaked mRGCMosaic and associated optics
