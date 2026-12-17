@@ -191,6 +191,9 @@ After these updates 8 scripts fail and 24 run to completion.
     `t_mRGCMosaicSynthesizeAtStage2.m`, `t_mRGCMosaicSynthesizeAtStage3.m`,
     `t_mRGCMosaicVisualize.m`, `t_mRGCMosaicVisualizeWithOptics.m`, and
     `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m`.
+    On 2026-12-17 `t_mRGCMosaicSynthesizeAtStage2.m` and
+    `t_mRGCMosaicSynthesizeAtStage3.m` were changed to `% SkipFile`, to match
+    Stage1, so 8 remain `% SkipUnlessFull`.
   - Marker removed, run every time (10):
     `t_fixationalEyeMovementsAndConeMosaicVideo.m`, `t_retinalShapes2.m`,
     `t_customHumanConeMosaicsBasedOnAOmeasurements.m`, `s_cmEccentricities.m`,

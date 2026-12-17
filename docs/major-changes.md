@@ -48,7 +48,10 @@ record are as before. A `'selection'` run still executes in your own session
 with figures showing. Pass `'visible',true` or `'visible',false` to override
 either default.
 
-Ten mRGC tutorials carry `% SkipUnlessFull`. Ten other scripts that were
+Eight mRGC tutorials carry `% SkipUnlessFull`. The three
+`t_mRGCMosaicSynthesizeAtStage` tutorials carry `% SkipFile` and are skipped in
+every mode, because their examples need lattice and connectivity files that
+a fresh checkout does not have. Ten other scripts that were
 marked `% SkipFile` but run correctly had the marker removed and now run in
 every pass.
 

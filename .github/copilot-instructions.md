@@ -87,3 +87,10 @@ mRGC tutorials carry `% SkipUnlessFull` and run only with `'mode','full'`,
 path, and `samples/mouse/s_mouseCones.m` keeps `% SkipFile` for the reason
 stated in its header. The `matlab-testing` skill describes the mode and
 marker.
+
+On 2026-12-17 the three `t_mRGCMosaicSynthesizeAtStage` tutorials were made
+a set that is skipped in every mode: Stage2 and Stage3 changed from
+`% SkipUnlessFull` to `% SkipFile`, joining Stage1, which leaves 8 mRGC
+tutorials with `% SkipUnlessFull`. All three also carry `% UTTBSkip`, and
+their examples carry `% ETTBSkip`, because the examples need lattice and
+connectivity files that a fresh checkout does not have.

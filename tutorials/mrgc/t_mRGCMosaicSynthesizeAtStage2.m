@@ -1,6 +1,7 @@
 function t_mRGCMosaicSynthesizeAtStage2(options)
 % Denovo synthesis of an mRGC mosaic at different sub-stages of cone-to-mRGC RF center connectivity (stage 2)
-% SkipUnlessFull
+% SkipFile
+% UTTBSkip
 %
 % Syntax:
 %   t_mRGCMosaicSynthesizeAtStage2();
@@ -25,6 +26,7 @@ function t_mRGCMosaicSynthesizeAtStage2(options)
 
 % Examples:
 %{
+% ETTBSkip
 
 %
 % NOTE: To run any RGC-related ISETBio code, such as this tutorial, users must follow
