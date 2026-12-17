@@ -90,6 +90,21 @@ by path and are never run by the runners, whatever their marker or the mode.
 The mRGC tutorials are the current `% SkipUnlessFull` scripts. The mode and
 marker are implemented in ISETCam's `ieRunTutorialExampleTests`.
 
+A whole-suite or `'start'` run executes the scripts in a second MATLAB
+process started with `-noFigureWindows`, so no figure or ISET app window
+appears and the run does not take the keyboard focus. The output is shown in
+your session and the run record is returned as usual. A `'selection'` run
+executes the script in your own session with its figures showing. Pass
+`'visible'` to override either default:
+
+```matlab
+run = isetbioTutorialTest('visible',true);   % whole suite, figures showing
+run = isetbioTutorialTest('selection','t_cMosaicBasic','visible',false);
+```
+
+An agent or other unattended job that runs a script with `'selection'`
+should pass `'visible',false`, so that no windows open on the user's screen.
+
 Runs save `checkpoint.mat`, `progress.log`, and `planned-files.txt` below a
 timestamped directory in `local/`. Report a completed or interrupted run with:
 

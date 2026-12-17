@@ -15,7 +15,14 @@ mode. Existing calls behave as before.
 The option and marker are implemented in ISETCam's
 `ieRunTutorialExampleTests`, which now also parses the runners' options, so
 this needs an ISETCam from 2026-12-16 or later. `ieTutorialTest` and
-`ieExampleTest` accept the same option.
+`ieExampleTest` accept the same options.
+
+Whole-suite and `'start'` runs now execute the scripts in a second MATLAB
+process started with `-noFigureWindows`, so no figure or app window appears
+and a run does not take the keyboard focus. Output and the returned run
+record are as before. A `'selection'` run still executes in your own session
+with figures showing. Pass `'visible',true` or `'visible',false` to override
+either default.
 
 Ten mRGC tutorials carry `% SkipUnlessFull`. Ten other scripts that were
 marked `% SkipFile` but run correctly had the marker removed and now run in
