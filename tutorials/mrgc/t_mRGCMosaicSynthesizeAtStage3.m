@@ -201,7 +201,7 @@ arguments
     % ---- Choices of actions to perform ----
     % Whether to regenerate the mosaic at stage3A 
     % (computation of input cone mosaic STF responses)
-    options.regenerateMosaicAtStage3A (1,1) logical = false;
+    options.regenerateMosaicAtStage3A (1,1) logical = true;
 
     % Whether to regenerate the mosaic at stage3B 
     % (determine optimized surround cone pooling functions so as to yield C&K '95 macaque Rs/Rc intS/C ratios
