@@ -374,11 +374,18 @@ classdef mRGCMosaic < handle
         % Method to list prebaked mRGCMosaics
         [themRGCmosaicFileNames, prebakedMRGCMosaicDir] = listPrebakedMosaics(varargin);
 
+        % Method to extract the mosaic descriptors 
+        % (coneMosaicSpecies, opticsSubjectName, rgcMosaicName, targetVisualSTFdescriptor)
+        % from its filename. These descriptors are used in
+        % mRGCMosaic.loadPrebakedMosaic()
+        [decodedFileName, coneMosaicSpecies, opticsSubjectName, rgcMosaicName, targetVisualSTFdescriptor] = ...
+            descriptorsFromMRGCMosaicFilename(mosaicFilename, candidates)
+
         % Method to load a prebaked mRGCMosaic and associated optics
         [theMRGCmosaic, theOI, thePSF, ...
             prebakedMRGCMosaicDir, ...
             prebakedMRGCMosaicFilename, ...
-            opticsParams] = loadPrebakedMosaic(mosaicParams, opticsParams, varargin);
+            opticsParams] = loadPrebakedMosaic(coneMosaicSpecies, opticsSubjectName, rgcMosaicName, targetVisualSTFdescriptor, varargin);
 
         % Method to compute extra support needed to account for surrounds at a given eccentricity
         extraDegs = extraSupportDegsForMidgetRGCSurrounds(eccentricityDegs, sizeDegs);

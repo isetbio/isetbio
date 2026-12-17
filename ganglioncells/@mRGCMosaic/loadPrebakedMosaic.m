@@ -28,7 +28,7 @@ function [theMRGCMosaic, theOI, thePSF, prebakedMRGCMosaicDir, mRGCMosaicFilenam
 %
 % See also
 %   sdrPrebakedCircuitFile, mRGCMosaic.listPrebakedMosaics,
-%   sdrLegacyFilenameMap
+%   sdrLegacyFilenameMap, mRGCMosaic.descriptorsFromMRGCMosaicFilename
 
     % Parse input
     p = inputParser;
@@ -130,7 +130,20 @@ function [theMRGCMosaic, theOI, thePSF, prebakedMRGCMosaicDir, mRGCMosaicFilenam
     load(theFileName, 'theMRGCMosaic')
 
 
-    fprintf('\t---> The full prebaked mRGC mosaic contains %d mRGCs\n', theMRGCMosaic.rgcsNum);
+    % Check for degenerate surrounds containing NaNs
+    degenerateRGCindices = find(any(isnan(theMRGCMosaic.rgcRFsurroundConeConnectivityMatrix), 1));
+    
+    if (~isempty(degenerateRGCindices))
+        fprintf(2,'\t---> Found %d (of a total of %d) mRGCs in which the RF surround contain NaN weights. Setting those weights to 0.\n', numel(degenerateRGCindices), theMRGCMosaic.rgcsNum);
+        degenerateWeightIndices = find(isnan(theMRGCMosaic.rgcRFsurroundConeConnectivityMatrix(:)));
+        theMRGCMosaic.rgcRFsurroundConeConnectivityMatrix(degenerateWeightIndices) = 0;
+        degenerateRGCindices = find(any(isnan(theMRGCMosaic.rgcRFsurroundConeConnectivityMatrix), 1));
+        assert(numel(degenerateRGCindices) == 0, 'failed to set NaN to 0');
+    else
+        fprintf('\t---> The full prebaked mRGC mosaic contains %d mRGCs\n', theMRGCMosaic.rgcsNum);
+    end
+
+    
     if (isfield(mosaicParams, 'cropParams'))&&(~isempty(mosaicParams.cropParams))
    
         if (isfield(mosaicParams.cropParams, 'visualizeSpatialRelationshipToSourceMosaic'))
@@ -147,7 +160,11 @@ function [theMRGCMosaic, theOI, thePSF, prebakedMRGCMosaicDir, mRGCMosaicFilenam
        
     end
     
-    fprintf('\t---> The cropped mRGC mosaic contains %d mRGCs\n', theMRGCMosaic.rgcsNum);
+    % Check for degenerate surrounds containing NaNs
+    surroundMatrix = theMRGCMosaic.rgcRFsurroundConeConnectivityMatrix;
+    degenerateRGCindicesAfterCropping = find(any(isnan(surroundMatrix), 1));
+
+    fprintf('\t---> The cropped mRGC mosaic contains %d mRGCs (with %d RGCs having degenerated surrounds)\n', theMRGCMosaic.rgcsNum, numel(degenerateRGCindicesAfterCropping));
 
     % Generate the optics for the mosaic
     if (computeTheMosaicOptics)
