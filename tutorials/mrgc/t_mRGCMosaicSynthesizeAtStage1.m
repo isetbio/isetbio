@@ -92,12 +92,12 @@ arguments
     % Left or right eye
     options.whichEye (1,:) char {mustBeMember(options.whichEye,{'left eye','right eye'})} = 'right eye';
 
-    % Currently only 64 degs is available
-    options.sourceLatticeSizeDegs = 64; 
+    % Currently only 64 degs is pre-computed
+    options.sourceLatticeSizeDegs = 0.5; % 64; 
 
     % The look up entry size for eccentricity. The higher this is, 
     % the smoother the lattice will be (but will take longer to compute)
-    options.eccentricityLookUpTableSamplesNum (1,1) double =  512;
+    options.eccentricityLookUpTableSamplesNum (1,1) double =  64; % 512;
 
     % How many iterations to terminate the iterative optimization after
     options.maxIterations (1,1) double = 8000;
@@ -113,9 +113,11 @@ arguments
 
     % Whether to only inspect a previously-generated lattice, 
     % not re-generate it
-    options.onlyInspectLattice (1,1) logical = true;
+    options.onlyInspectLattice (1,1) logical = false;
 end % arguments
 
+
+options.neuronType
 
 % Set the position lattice params
 latticeParamsStruct = struct(...
