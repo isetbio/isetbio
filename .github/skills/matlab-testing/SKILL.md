@@ -116,6 +116,19 @@ ieTestReport('/path/to/run/directory','List','all');
 When a sandboxed MATLAB batch run silently fails or exits with status 1,
 retry with permission to write MATLAB preferences or caches outside the repo.
 
+### Continuous Integration and Paired ISETCam Branches
+
+`.github/workflows/ci.yml` runs the tests in `validate/_tests_` on every
+pull request and on pushes to `main`, against a checkout of ISETCam. For a
+pull request it uses the ISETCam branch with the same name as the pull
+request's branch when one exists in `ISET/isetcam`, and ISETCam's default
+branch otherwise.
+
+When an ISETBio change needs a matching ISETCam change, give the two
+branches the same name and push the ISETCam branch first. Merge the two
+pull requests close together, ISETCam first: once the ISETCam branch is
+deleted, the ISETBio check falls back to ISETCam's default branch.
+
 ## Known coverage gap
 
 Nothing pins the optics-dependent mRGC path with golden values: visually
