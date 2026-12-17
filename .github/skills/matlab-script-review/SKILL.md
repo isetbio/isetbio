@@ -44,7 +44,7 @@ the same for reflectance scripts (`s_sceneReflectanceCharts.m`,
 `s_sceneReflectanceChartBasisFunctions.m`, `s_sceneReflectanceSamples.m`).
 
 Compare relevant scene samples with the tests there, including
-`test_scenedemo.m`, `test_sceneexamples.m`, `test_sceneChangeIlluminant.m`,
+`test_scenedemo.m`, `test_scenesamples.m`, `test_sceneChangeIlluminant.m`,
 `test_sceneIncreaseSize.m`, and `test_sceneHCCompress.m`.
 
 Favor a small number of high-value scripts with distinct teaching goals. Keep a
