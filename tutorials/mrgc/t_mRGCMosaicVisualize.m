@@ -17,7 +17,7 @@ function t_mRGCMosaicVisualize(options)
 % Examples:
 %{
 
-    t_mRGCMosaicVisualize();
+    t_mRGCMosaicVisualize('rgcMosaicName', 'JCNpaperNasal2DegsTinyMosaic');
 
     t_mRGCMosaicVisualize(...
         'rgcMosaicName', 'JCNpaperTemporal7DegsMosaic', ...
@@ -92,7 +92,7 @@ end
     coneMosaicSpecies = options.coneMosaicSpecies;
     opticsSubjectName = options.opticsSubjectName;
     targetVisualSTFdescriptor = options.targetVisualSTFdescriptor;
-
+    targetRGCindexForVisualizingConePoolingMaps = options.targetRGCindexForVisualizingConePoolingMaps;
 
     %% Close all figures
     close all;
@@ -133,7 +133,7 @@ end
         'plotTitle', 'full mosaic');
 
     %% Crop the mRGCMosaic to half size
-    theMRGCMosaic.cropToSizeAtEccentricity(theMRGCMosaic.sizeDegs*0.5, theMRGCMosaic.eccentricityDegs);
+    %theMRGCMosaic.cropToSizeAtEccentricity(theMRGCMosaic.sizeDegs*0.5, theMRGCMosaic.eccentricityDegs);
 
     theMRGCMosaic.visualize(...
         'identifyInputCones', true, ...
@@ -142,6 +142,7 @@ end
         'centerSubregionContourSamples', 24, ...
         'plotTitle', 'cropped mosaic');
 
+    
     %% Visualize the retinal cone pooling for a couple neurons
     % Lets visualize the retinal cone pooling of a couple of neurons.
     % For the first neuron visualization, find a unit with 2 L-cone
@@ -172,6 +173,12 @@ end
         'labeledRGCsLineWidth', 4.0, ...
         'centerSubregionContourSamples', 24, ...
         'backgroundColor', [1 1 1]);
+
+    close all
+targetRGCindexForVisualizingConePoolingMaps
+    if (~isempty(targetRGCindexForVisualizingConePoolingMaps))
+        theMRGCMosaic.visualizeRetinalConePoolingRFmapOfRGCwithIndex(targetRGCindexForVisualizingConePoolingMaps);
+    end
 
     % Restore previous parpool config
     if (fancyParpoolControl)

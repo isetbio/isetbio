@@ -145,7 +145,9 @@ function [hFig, ax, centerLineWeightingFunctions, surroundLineWeightingFunctions
 	    hFig = figure(figNo); clf;
         figNo = figNo + 1;
         theAxes = PublicationReadyPlotLib.generatePanelAxes(hFig,ff);
-        set(hFig, 'Position', [figPos(1) figPos(2) ff.figureSize(1) ff.figureSize(2)]);
+        if (~isempty(figPos))
+            set(hFig, 'Position', [figPos(1) figPos(2) ff.figureSize(1) ff.figureSize(2)]);
+        end
         ax = theAxes{1,1};
     else
         ax = axesToRenderIn;

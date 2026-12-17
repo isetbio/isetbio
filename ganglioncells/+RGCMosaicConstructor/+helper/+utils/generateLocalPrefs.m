@@ -94,14 +94,6 @@ function generateLocalPrefs(varargin)
     end
 
 
-    % OLD DATA
-    if (useSLIMpaths)
-        rgcResourcesRootDir = localDropboxDir;
-        intermediateDataDir = fullfile(rgcResourcesRootDir,'IBIO_rgcMosaicResources/ONcenterMidgetRGCmosaics/intermediateFiles/SLIM');
-        figurePDFsDir = fullfile(rgcResourcesRootDir,'ManuscriptSupportMaterials/PLOS2024/figures/SLIM/raw');
-        queryUserBeforeGeneratingMissingDir = true;
-    end
-
     % Generate the rgcResources struct
     rgcResources = struct(...
         'method', 'localFile', ...

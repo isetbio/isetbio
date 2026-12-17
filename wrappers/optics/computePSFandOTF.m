@@ -59,6 +59,7 @@ function [PSFs, OTFs, xSfCyclesDeg, ySfCyclesDeg, xMinutes, yMinutes, theWVF] = 
             % User wants zero-centered PSF. Suggest switching to setting 
             % ''withZeroedPistonAndTiltZernikeCoefficients'' to true
             % instead.
+            error('trace where it came from')
             fprintf('\n\ncomputePSFandOTF(): the passed value ''doNotZeroCenterPSF'' is set to false and ''withZeroedPistonAndTiltZernikeCoefficients'' is also false.\n Consider setting ''withZeroedPistonAndTiltZernikeCoefficients'' to true instead.\n\n');
         else
             % Old behavior. Notify callers only when they have not made the

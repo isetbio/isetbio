@@ -22,8 +22,7 @@ function theAugmentedFilePath = augmentedPathWithSubdirs(theRootDir, filePath, v
             augmentedPath = fullfile(augmentedPath, augmentedSubDirs{iSubDir});
             if (~isfolder(augmentedPath))
                 if (~generateMissingSubDirs)
-                    errorMessage = sprintf('\nFile ''%s'' does not exist.\nHave you run ''RGCMosaicConstructor.helper.utils.generateLocalPrefs()''?\n\n', augmentedPath);
-                    error(errorMessage);
+                    RGCMosaicConstructor.helper.utils.errorMessageForMissingDirectory(augmentedPath);
                 end
                 rgcResources = RGCMosaicConstructor.helper.utils.rgcResources();
                 if (isfield(rgcResources, 'queryUserBeforeGeneratingMissingDir')) && ...

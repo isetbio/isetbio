@@ -4,6 +4,7 @@ function [theOI, thePSF, theOptimalStrehlRatioDefocusDiopters, theOptimalStrehlR
     % Optional params
     p.addParameter('opticsModification', '', @(x)(isempty(x)||ismember(x,obj.validOpticsModifications)));
     p.addParameter('noLCA', [], @(x)(isempty(x)||islogical(x)));
+    p.addParameter('zeroedPistonAndTiltZernikeCoefficients', true, @islogical);
     p.addParameter('customRefractionDiopters', [], @(x)(isempty(x)||isscalar(x)));
     p.addParameter('wavefrontSpatialSamples', [], @(x)(isempty(x)||isnumeric(x)));
     p.addParameter('eccentricityDegs', obj.eccentricityDegs, @(x)(isnumeric(x)&&(numel(x)==2)));
@@ -17,9 +18,13 @@ function [theOI, thePSF, theOptimalStrehlRatioDefocusDiopters, theOptimalStrehlR
     noLCA = p.Results.noLCA;
     customRefractionDiopters = p.Results.customRefractionDiopters;
     wavefrontSpatialSamples = p.Results.wavefrontSpatialSamples;
+    zeroedPistonAndTiltZernikeCoefficients = p.Results.zeroedPistonAndTiltZernikeCoefficients;
     visualizedWavelengths = p.Results.visualizedWavelengths;
     
 	opticsParams = obj.rfSurroundConnectivityParams.opticsParamsStruct;
+
+    % Add the zeroedPistonAndTiltZernikeCoefficients field to have a centered PSF
+    opticsParams.zeroedPistonAndTiltZernikeCoefficients = zeroedPistonAndTiltZernikeCoefficients;
 
 	if (~isempty(opticsModification))
 		opticsParams.modification = opticsModification;

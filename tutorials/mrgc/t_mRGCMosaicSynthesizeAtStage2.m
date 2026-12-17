@@ -205,7 +205,7 @@ arguments
 
     % ---- Choices of actions to perform ----
     % Whether to regenerate the mosaic at stage2AB
-    options.regenerateMosaicAtStage2AB (1,1) logical = false;
+    options.regenerateMosaicAtStage2AB (1,1) logical = true;
 
     % Whether to regenerate the mosaic at stage2C
     options.regenerateMosaicAtStage2C (1,1) logical = false;
