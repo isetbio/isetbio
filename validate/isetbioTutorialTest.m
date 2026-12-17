@@ -26,7 +26,7 @@ function run = isetbioTutorialTest(varargin)
 % their figures appear. The default is true with 'selection', so that
 % checking one script shows its figures, and false otherwise.
 %
-% The options are parsed by ieRunTutorialExampleTests.
+% The options are parsed by ieRunTutorialSampleTests.
 
 repoRoot = isetbioRootPath;
 localEnsureISETCam(repoRoot);
@@ -41,14 +41,14 @@ config.skipPathPatterns = { ...
     'underDevelopment', ...
     ['hyperspectral' filesep 'support']};
 
-run = ieRunTutorialExampleTests(config,varargin{:});
+run = ieRunTutorialSampleTests(config,varargin{:});
 
 end
 
 function localEnsureISETCam(repoRoot)
 %% Add the sibling ISETCam dependency when the shared engine is unavailable.
 
-if ~isempty(which('ieRunTutorialExampleTests')), return; end
+if ~isempty(which('ieRunTutorialSampleTests')), return; end
 dependencyRoot = fullfile(fileparts(repoRoot),'isetcam');
 if ~isfolder(dependencyRoot)
     error('isetbioTutorialTest:MissingISETCam', ...

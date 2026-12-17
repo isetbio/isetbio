@@ -3,6 +3,30 @@
 This document summarizes changes affecting public APIs, compatibility, or major
 implementation paths.
 
+## 2026-12: Examples Renamed Samples
+
+The standalone `s_*.m` programs are now called samples, meaning code
+samples, and everything named for them has changed. No aliases are kept:
+the old names no longer exist.
+
+| Old | New |
+| --- | --- |
+| `examples/` | `samples/` |
+| `isetbioExampleTest` | `isetbioSampleTest` |
+| `ieExampleTest` (ISETCam) | `ieSampleTest` |
+| `ieRunTutorialExampleTests` (ISETCam engine) | `ieRunTutorialSampleTests` |
+| `s_publishExamples` (ISETCam) | `s_publishSamples` |
+
+The script filenames are unchanged. Code that builds a path with
+`'examples'`, calls an old runner, or looks for the engine's old name on
+the call stack must be updated. This needs the ISETCam commit that makes
+the same change.
+
+"Example" is now reserved for source code examples: the runnable blocks
+under an `Examples:` comment in a source file, run by ExampleTestToolbox
+through ISETValidate's `ieExamples`. Those are unchanged. Entries below
+this one use the names that were current when they were written.
+
 ## 2026-12: Full Mode for Tutorial and Example Runs
 
 `isetbioTutorialTest` and `isetbioExampleTest` accept `'mode'`, either

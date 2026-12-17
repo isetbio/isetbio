@@ -3,7 +3,7 @@
 % cMosaic.compute returns excitations in trials-by-time-by-cones
 % format. Unlike the legacy rectangular cone mosaic, a cMosaic is an
 % irregular lattice, so its responses are not stored as
-% rows-by-columns-by-time. This example checks single- and
+% rows-by-columns-by-time. This sample checks single- and
 % multi-time-point computations and shows how to select a
 % one-dimensional sample of 100 cones.
 %

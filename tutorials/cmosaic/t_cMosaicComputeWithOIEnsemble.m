@@ -21,7 +21,7 @@ clear;
 close all;
 
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 
 % Load an fMRI stimulus image

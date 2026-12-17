@@ -6,7 +6,7 @@ function testPublicRunnerLocations(testCase)
 %% Public validation entry points live together in validate.
 
 validateDir = fileparts(fileparts(mfilename('fullpath')));
-runnerNames = {'isetbioUnitTest','isetbioTutorialTest','isetbioExampleTest'};
+runnerNames = {'isetbioUnitTest','isetbioTutorialTest','isetbioSampleTest'};
 for runnerIndex = 1:numel(runnerNames)
     runnerPath = which(runnerNames{runnerIndex});
     verifyEqual(testCase,fileparts(runnerPath),validateDir);
@@ -28,16 +28,16 @@ verifyError(testCase,@() isetbioTutorialTest('selection','t_missing','start','t_
 
 end
 
-function testExampleOptionNames(testCase)
-%% Removed option aliases fail before an example run begins.
+function testSampleOptionNames(testCase)
+%% Removed option aliases fail before a sample run begins.
 
-verifyError(testCase,@() isetbioExampleTest('select','s_missing'), ...
-    'isetbioExampleTest:InvalidOption');
-verifyError(testCase,@() isetbioExampleTest('s_missing'), ...
-    'isetbioExampleTest:InvalidInput');
-verifyError(testCase,@() isetbioExampleTest('mode','fast'), ...
-    'isetbioExampleTest:InvalidMode');
-verifyError(testCase,@() isetbioExampleTest('selection','s_missing','start','s_missing'), ...
-    'isetbioExampleTest:InvalidInput');
+verifyError(testCase,@() isetbioSampleTest('select','s_missing'), ...
+    'isetbioSampleTest:InvalidOption');
+verifyError(testCase,@() isetbioSampleTest('s_missing'), ...
+    'isetbioSampleTest:InvalidInput');
+verifyError(testCase,@() isetbioSampleTest('mode','fast'), ...
+    'isetbioSampleTest:InvalidMode');
+verifyError(testCase,@() isetbioSampleTest('selection','s_missing','start','s_missing'), ...
+    'isetbioSampleTest:InvalidInput');
 
 end

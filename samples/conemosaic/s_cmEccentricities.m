@@ -4,7 +4,7 @@
 % Uses the cMosaic
 %
 % This intentionally builds a very wide mosaic to survey eccentricity. Keep it
-% out of routine example smoke tests.
+% out of routine sample smoke tests.
 %
 % See also
 %   cMosaic,

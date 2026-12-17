@@ -20,7 +20,7 @@ clear;
 close all;
 
 % Whether to generate new mosaics from scratch. Keep the default false for
-% routine example smoke tests.
+% routine sample smoke tests.
 generateNewMosaicLattices = false;
 if (generateNewMosaicLattices)
     mosaicFOV = [0.3 0.3];

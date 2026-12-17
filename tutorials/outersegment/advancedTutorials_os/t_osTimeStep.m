@@ -40,7 +40,7 @@ function t_osTimeStep
 %% Init
 ieInit;
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Examine the effects of varying the integrationTime
 conditionSet = 1;
@@ -139,7 +139,7 @@ function [theConeMosaic, theOIsequence, ...
 
     % Define the time axis for the simulation
     callStack = dbstack;
-    if any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'))
+    if any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'))
         minTime = -0.24;
         maxTime = 0.24;
     else

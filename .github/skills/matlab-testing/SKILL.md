@@ -1,6 +1,6 @@
 ---
 name: matlab-testing
-description: Develop, run, diagnose, or report ISETBio MATLAB tests. Use when changing production MATLAB code, adding function-based tests or local _tests_ runners, running isetbioUnitTest, isetbioTutorialTest, or isetbioExampleTest, investigating SkipFile behavior, checkpoints, or ieTestReport output.
+description: Develop, run, diagnose, or report ISETBio MATLAB tests. Use when changing production MATLAB code, adding function-based tests or local _tests_ runners, running isetbioUnitTest, isetbioTutorialTest, or isetbioSampleTest, investigating SkipFile behavior, checkpoints, or ieTestReport output.
 ---
 
 # ISETBio MATLAB Testing
@@ -10,7 +10,7 @@ description: Develop, run, diagnose, or report ISETBio MATLAB tests. Use when ch
 ### Choose the Smallest Relevant Check
 
 ISETBio uses ISETCam's shared test engine and reporting tools. Begin with the
-nearest subsystem runner, then run directly related tutorial or example smoke
+nearest subsystem runner, then run directly related tutorial or sample smoke
 tests, and run the repository core suite before sharing a substantial change.
 
 ```matlab
@@ -26,14 +26,14 @@ Run all teaching scripts only for broad changes:
 
 ```matlab
 tutorialRun = isetbioTutorialTest;
-exampleRun = isetbioExampleTest;
+sampleRun = isetbioSampleTest;
 ```
 
 Run one script with `selection`, or resume from a named script with `start`:
 
 ```matlab
 run = isetbioTutorialTest('selection','t_cMosaicBasic');
-run = isetbioExampleTest('selection','s_matlabConv2');
+run = isetbioSampleTest('selection','s_matlabConv2');
 run = isetbioTutorialTest('start','t_cMosaicBasic');
 ```
 
@@ -57,7 +57,7 @@ run = isetbioTutorialTest('start','t_cMosaicBasic');
 
 ### Script Runs, Skips, and Reports
 
-Tutorial and example runners discover `t_*` and `s_*` files. To deliberately
+Tutorial and sample runners discover `t_*` and `s_*` files. To deliberately
 discover but skip a resource-dependent or interactive script, add this exact
 comment anywhere in the file:
 
@@ -88,7 +88,7 @@ Naming a marked script with `'selection'` runs it without `'mode','full'`.
 under `data/`, `underDevelopment`, `development`, or `library` are excluded
 by path and are never run by the runners, whatever their marker or the mode.
 The mRGC tutorials are the current `% SkipUnlessFull` scripts. The mode and
-marker are implemented in ISETCam's `ieRunTutorialExampleTests`.
+marker are implemented in ISETCam's `ieRunTutorialSampleTests`.
 
 A whole-suite or `'start'` run executes the scripts in a second MATLAB
 process started with `-noFigureWindows`, so no figure or ISET app window

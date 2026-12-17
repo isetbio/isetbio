@@ -44,24 +44,24 @@ testCase.verifyTrue(all(isfinite(responses(:))));
 testCase.verifyGreaterThan(norm(responses(:, 1)-responses(:, 2)), 0);
 end
 
-function testDeadLeavesExampleSmoke(testCase)
-result = localRunDeadLeavesExample();
+function testDeadLeavesSampleSmoke(testCase)
+result = localRunDeadLeavesSample();
 
 testCase.verifyClass(result.cm, 'cMosaic');
 testCase.verifySize(result.excitations, ...
     [1 numel(result.timeAxis) result.cm.conesNum]);
 end
 
-function testHarmonicExampleSmoke(testCase)
-result = localRunHarmonicExample();
+function testHarmonicSampleSmoke(testCase)
+result = localRunHarmonicSample();
 
 testCase.verifyClass(result.cm, 'cMosaic');
 testCase.verifyNumElements(result.selectedConeIndices, 5);
 testCase.verifySize(result.selectedResponses, [numel(result.timeAxis) 5]);
 end
 
-function testQuadratureExampleSmoke(testCase)
-result = localRunQuadratureExample();
+function testQuadratureSampleSmoke(testCase)
+result = localRunQuadratureSample();
 
 testCase.verifyClass(result.cm, 'cMosaic');
 testCase.verifyEqual(result.cm.coneDensities, [1 0 0 0], 'AbsTol', 1e-12);
@@ -70,13 +70,13 @@ testCase.verifyLessThan( ...
     range(result.quadratureEnergy)/mean(result.quadratureEnergy), 1e-12);
 end
 
-function result = localRunDeadLeavesExample()
-run(fullfile(isetbioRootPath, 'examples', 'conemosaic', 's_cmDeadLeaves.m'));
+function result = localRunDeadLeavesSample()
+run(fullfile(isetbioRootPath, 'samples', 'conemosaic', 's_cmDeadLeaves.m'));
 result = struct('cm', cm, 'excitations', excitations, 'timeAxis', timeAxis);
 end
 
-function result = localRunHarmonicExample()
-run(fullfile(isetbioRootPath, 'examples', 'conemosaic', 's_cmHarmonic.m'));
+function result = localRunHarmonicSample()
+run(fullfile(isetbioRootPath, 'samples', 'conemosaic', 's_cmHarmonic.m'));
 result = struct( ...
     'cm', cm, ...
     'selectedConeIndices', selectedConeIndices, ...
@@ -84,8 +84,8 @@ result = struct( ...
     'timeAxis', timeAxis);
 end
 
-function result = localRunQuadratureExample()
-run(fullfile(isetbioRootPath, 'examples', 'conemosaic', 's_cmQuadrature.m'));
+function result = localRunQuadratureSample()
+run(fullfile(isetbioRootPath, 'samples', 'conemosaic', 's_cmQuadrature.m'));
 result = struct( ...
     'cm', cm, ...
     'coneQuadratureEnergy', coneQuadratureEnergy, ...

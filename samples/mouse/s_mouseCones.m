@@ -9,7 +9,7 @@
 % SkipFile
 %
 % The mouse optics are still incomplete, so keep this out of the automated
-% example run until the model is revisited.
+% sample run until the model is revisited.
 
 %%
 ieInit

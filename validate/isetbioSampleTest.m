@@ -1,16 +1,16 @@
-function run = isetbioExampleTest(varargin)
-% Run ISETBio examples through the shared ISETCam test engine.
+function run = isetbioSampleTest(varargin)
+% Run ISETBio samples through the shared ISETCam test engine.
 %
 % Syntax:
-%   run = isetbioExampleTest
-%   run = isetbioExampleTest('selection',scriptName)
-%   run = isetbioExampleTest('start',scriptName)
-%   run = isetbioExampleTest('mode','full')
-%   run = isetbioExampleTest('mode','full','start',scriptName)
-%   run = isetbioExampleTest('visible',true)
+%   run = isetbioSampleTest
+%   run = isetbioSampleTest('selection',scriptName)
+%   run = isetbioSampleTest('start',scriptName)
+%   run = isetbioSampleTest('mode','full')
+%   run = isetbioSampleTest('mode','full','start',scriptName)
+%   run = isetbioSampleTest('visible',true)
 %
-% With no arguments, all examples run in core mode. 'selection' runs only
-% scriptName; 'start' runs scriptName and every example after it.
+% With no arguments, all samples run in core mode. 'selection' runs only
+% scriptName; 'start' runs scriptName and every sample after it.
 %
 % 'mode' is 'core' (default) or 'full', and may be combined with
 % 'selection' or 'start'. A script whose source has the comment marker
@@ -26,7 +26,7 @@ function run = isetbioExampleTest(varargin)
 % their figures appear. The default is true with 'selection', so that
 % checking one script shows its figures, and false otherwise.
 %
-% The options are parsed by ieRunTutorialExampleTests.
+% The options are parsed by ieRunTutorialSampleTests.
 
 repoRoot = isetbioRootPath;
 localEnsureISETCam(repoRoot);
@@ -34,24 +34,24 @@ localEnsureISETCam(repoRoot);
 config = struct();
 config.repositoryName = 'ISETBio';
 config.repositoryRoot = repoRoot;
-config.suiteKind = 'examples';
+config.suiteKind = 'samples';
 config.runnerName = mfilename;
 config.skipPathPatterns = { ...
     [filesep 'data' filesep], ...
     ['scripts' filesep 'image' filesep 'jpegFiles'], ...
     ['scripts' filesep 'optics' filesep 'chromAb']};
 
-run = ieRunTutorialExampleTests(config,varargin{:});
+run = ieRunTutorialSampleTests(config,varargin{:});
 
 end
 
 function localEnsureISETCam(repoRoot)
 %% Add the sibling ISETCam dependency when the shared engine is unavailable.
 
-if ~isempty(which('ieRunTutorialExampleTests')), return; end
+if ~isempty(which('ieRunTutorialSampleTests')), return; end
 dependencyRoot = fullfile(fileparts(repoRoot),'isetcam');
 if ~isfolder(dependencyRoot)
-    error('isetbioExampleTest:MissingISETCam', ...
+    error('isetbioSampleTest:MissingISETCam', ...
         'ISETCam dependency not found: %s',dependencyRoot);
 end
 addpath(genpath(dependencyRoot));

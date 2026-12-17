@@ -23,7 +23,7 @@ matches the requested work; skills contain task-specific procedures.
 
 - Computational subsystems include `cones/`, `opticalimage/`, `eyemovement/`,
   `ganglioncells/`, `mouse/`, and `wrappers/`.
-- Teaching material is in `tutorials/` and `examples/`; automated validation
+- Teaching material is in `tutorials/` and `samples/`; automated validation
   runners are in `validate/`.
 - Repository-owned data is in `data/`; developer documentation is in `docs/`.
 
@@ -45,11 +45,11 @@ matches the requested work; skills contain task-specific procedures.
 Activate the matching skill before following detailed workflow guidance:
 
 - `matlab-environment` — MATLAB paths and VS Code setup.
-- `matlab-testing` — unit, tutorial, and example validation.
+- `matlab-testing` — unit, tutorial, and sample validation.
 - `matlab-evaluation` — running MATLAB non-interactively from a shell (`-batch`, paths, exit codes).
-- `tutorial-example-authoring` — creating or maintaining teaching scripts.
+- `tutorial-sample-authoring` — creating or maintaining teaching scripts.
 - `isetcam-pipeline` — Scene, OI, sensor, IP, and display work.
-- `sceneeye-maintenance` — sceneEye tutorial/example cleanup and promotion.
+- `sceneeye-maintenance` — sceneEye tutorial/sample cleanup and promotion.
 - `matlab-script-review` — read-only review of scripts against nearby tests.
 - `retinal-mosaic-data` — cone and mRGC lattices, mosaics, loaders, and cone-to-RGC connectivity.
 - `sdr-mosaic-data` — SDR staging, manifests, ieWebGet registration, and cached retinal mosaic downloads.
@@ -70,7 +70,7 @@ choice that materially changes behavior, public API shape, or test expectations.
 ## Open Work: Test Status Snapshot (2026-12-12)
 
 `docs/test-status-2026-12-12.md` records a full run of the ISETCam and ISETBio
-unit, tutorial, and example suites, plus a direct run of the 47 ISETBio
+unit, tutorial, and sample suites, plus a direct run of the 47 ISETBio
 scripts the smoke runners skip. Everything the runners execute passed. Of the
 skipped scripts, 19 ran to completion, 14 only exit early without ISET3d, 13
 failed, and 1 timed out. Read that file before working on skip markers or the
@@ -84,6 +84,6 @@ scripts run to completion and 8 fail.
 On 2026-12-16 the runners gained a full mode and the 24 were re-marked: 10
 mRGC tutorials carry `% SkipUnlessFull` and run only with `'mode','full'`,
 10 scripts had `% SkipFile` removed and run every time, 3 stay excluded by
-path, and `examples/mouse/s_mouseCones.m` keeps `% SkipFile` for the reason
+path, and `samples/mouse/s_mouseCones.m` keeps `% SkipFile` for the reason
 stated in its header. The `matlab-testing` skill describes the mode and
 marker.

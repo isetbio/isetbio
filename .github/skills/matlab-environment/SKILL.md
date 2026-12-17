@@ -20,7 +20,7 @@ addpath(genpath(fullfile(getenv('HOME'),'Documents','MATLAB','isetbio')));
 which ieInit
 ```
 
-For repeated `parfor`-heavy tutorial or example work, optionally warm the
+For repeated `parfor`-heavy tutorial or sample work, optionally warm the
 pool after path setup:
 
 ```matlab
