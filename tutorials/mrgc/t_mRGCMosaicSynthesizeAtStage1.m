@@ -87,16 +87,16 @@ function t_mRGCMosaicSynthesizeAtStage1(options)
 
 arguments
     % --- Which neuron type to generate the spatial position mosaic for ---
-    % Currently available types  'cones' and 'midget ganglion cells' 
+    % Currently available types  'cones' and 'midget ganglion cells'
     options.neuronType (1,:) char {mustBeMember(options.neuronType,{'cones','midget ganglion cells', 'ipRGCs'})} = 'midget ganglion cells';
 
     % Left or right eye
     options.whichEye (1,:) char {mustBeMember(options.whichEye,{'left eye','right eye'})} = 'right eye';
 
     % Currently only 64 degs is pre-computed
-    options.sourceLatticeSizeDegs = 0.5; % 64; 
+    options.sourceLatticeSizeDegs = 0.5; % 64;
 
-    % The look up entry size for eccentricity. The higher this is, 
+    % The look up entry size for eccentricity. The higher this is,
     % the smoother the lattice will be (but will take longer to compute)
     options.eccentricityLookUpTableSamplesNum (1,1) double =  64; % 512;
 
@@ -108,29 +108,26 @@ arguments
 
     % Whether to export the lattice generation progress
     options.exportHistoryToFile (1,1) logical = true;
-    
+
     % Whether to visualize the lattice position convergence
     options.visualizeConvergence (1,1) logical = true;
 
-    % Whether to only inspect a previously-generated lattice, 
+    % Whether to only inspect a previously-generated lattice,
     % not re-generate it
     options.onlyInspectLattice (1,1) logical = false;
 end % arguments
 
-
-options.neuronType
-
 % Set the position lattice params
 latticeParamsStruct = struct(...
-        'neuronType', options.neuronType, ...
-        'sourceLatticeSizeDegs', options.sourceLatticeSizeDegs, ...    
-        'whichEye', options.whichEye, ...
-        'maxIterations', options.maxIterations, ...
-        'exportHistoryToFile', options.exportHistoryToFile, ...
-        'eccentricityLookUpTableSamplesNum', options.eccentricityLookUpTableSamplesNum, ...
-        'visualizeConvergence', options.visualizeConvergence, ... 
-        'useParfor', options.useParfor);
- 
+    'neuronType', options.neuronType, ...
+    'sourceLatticeSizeDegs', options.sourceLatticeSizeDegs, ...
+    'whichEye', options.whichEye, ...
+    'maxIterations', options.maxIterations, ...
+    'exportHistoryToFile', options.exportHistoryToFile, ...
+    'eccentricityLookUpTableSamplesNum', options.eccentricityLookUpTableSamplesNum, ...
+    'visualizeConvergence', options.visualizeConvergence, ...
+    'useParfor', options.useParfor);
+
 if (~options.onlyInspectLattice)
     % Generate the lattice
     retinalattice.generatePatch(latticeParamsStruct);
