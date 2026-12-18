@@ -8,7 +8,7 @@
 %
 % **************************************************************************
 % SkipFile
-% Arizona eye examples use several CPU optics renders, so keep them out of
+% Arizona eye samples use several CPU optics renders, so keep them out of
 % routine smoke tests.
 %
 % Run the Arizona eye model

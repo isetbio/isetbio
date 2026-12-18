@@ -7,7 +7,7 @@
 %
 % This is a data-generation script. It intentionally writes many cMosaic
 % files, including a very large 18 deg mosaic, and is not meant for routine
-% automated example smoke tests.
+% automated sample smoke tests.
 %
 % We need to rerun this script every time we make a basic change to the
 % @cMosaic class.  The saved mosaic may not know about the proper methods.

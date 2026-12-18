@@ -1,6 +1,6 @@
 ---
 name: sceneeye-maintenance
-description: Repair, promote, reorganize, or evaluate sceneEye tutorials and examples. Use when editing tutorials/sceneEye, examples/sceneEye, sceneEye underDevelopment paths, PBRT or Docker/cloud-dependent scripts, or deciding whether a sceneEye workflow belongs in a routine tutorial smoke test or a skipped example.
+description: Repair, promote, reorganize, or evaluate sceneEye tutorials and samples. Use when editing tutorials/sceneEye, samples/sceneEye, sceneEye underDevelopment paths, PBRT or Docker/cloud-dependent scripts, or deciding whether a sceneEye workflow belongs in a routine tutorial smoke test or a skipped sample.
 ---
 
 # sceneEye Maintenance
@@ -14,7 +14,7 @@ teaches one core object/API concept using a compact render or mocked/precomputed
 result. Avoid cloud execution, manual Docker setup, large PBRT sweeps, and
 high-resolution comparison grids.
 
-Place applied workflows in `examples/sceneEye`: multiple eye models or render
+Place applied workflows in `samples/sceneEye`: multiple eye models or render
 conditions, crop-window rendering, depth-of-field or accommodation sweeps,
 retina-shape experiments, stereo, cloud rendering, PSF/MTF analysis, and
 publication-style figures.
@@ -33,8 +33,8 @@ promotion makes one script routine, local, and reliable.
 3. Reduce repeated parameter sweeps to one representative runnable condition.
 4. If a PBRT scene is not in the repository or standard data-download path,
    document the asset requirement clearly or retain the script as a skipped
-   example.
-5. Test a promoted file with its selected tutorial or example runner.
+   sample.
+5. Test a promoted file with its selected tutorial or sample runner.
 
 ### Acceptance Criteria
 
@@ -42,7 +42,7 @@ promotion makes one script routine, local, and reliable.
 - Under-development paths remain skipped.
 - A restored tutorial passes `isetbioTutorialTest('selection','<name>')` and
   generally completes in under 10 seconds on a normal local MATLAB session.
-- A moved example passes `isetbioExampleTest('selection','<name>')`, or keeps
+- A moved sample passes `isetbioSampleTest('selection','<name>')`, or keeps
   `% SkipFile` with a specific documented reason.
-- Retain one clear example per workflow family; merge, remove, or skip
+- Retain one clear sample per workflow family; merge, remove, or skip
   obsolete, overly narrow, or duplicated scripts.

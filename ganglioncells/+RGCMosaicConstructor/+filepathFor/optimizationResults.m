@@ -15,16 +15,18 @@ function  fName = optimizationResults(theSurroundConnectedMRGCMosaicFullFileName
         intermediateDataDir = fullfile(intermediateDataDir, extraSubDirPath);
     end
 
-    theOptimizationResultsFullFileName = strrep(theSurroundConnectedMRGCMosaicFullFileName, 'surroundConnected', 'optResults');
 
-    % OLD
-	% if (contains(theSurroundConnectedMRGCMosaicFullFileName,'surroundConnectedOverlap'))
-	% 	theOptimizationResultsFullFileName = strrep(theSurroundConnectedMRGCMosaicFullFileName, 'surroundConnectedOverlap', '');
-	% 	theOptimizationResultsFullFileName = strrep(theOptimizationResultsFullFileName, 'SLIM', 'SLIM/optResultsOverlap');
-	% else
-	% 	theOptimizationResultsFullFileName = strrep(theSurroundConnectedMRGCMosaicFullFileName, 'surroundConnected', '');
-	% 	theOptimizationResultsFullFileName = strrep(theOptimizationResultsFullFileName, 'SLIM', 'SLIM/optResults');
-	% end
+    theOptimizationResultsFullFileName = strrep(theSurroundConnectedMRGCMosaicFullFileName, 'surroundConnected', 'optResults');
+    
+    % Generate subdir if needed
+    [filePath, ~] = fileparts(theOptimizationResultsFullFileName);
+    if (~isdir(filePath))
+        fName = '';
+        return;
+    end
+
+
+
 
 	switch (theTargetRGCRFcenterDominantConeType)
 		case cMosaic.LCONE_ID

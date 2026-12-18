@@ -30,7 +30,7 @@
 %% Initialize
 ieInit;
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Stimulus spectral properties
 %

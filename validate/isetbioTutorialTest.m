@@ -7,6 +7,7 @@ function run = isetbioTutorialTest(varargin)
 %   run = isetbioTutorialTest('start',scriptName)
 %   run = isetbioTutorialTest('mode','full')
 %   run = isetbioTutorialTest('mode','full','start',scriptName)
+%   run = isetbioTutorialTest('visible',true)
 %
 % With no arguments, all tutorials run in core mode. 'selection' runs only
 % scriptName; 'start' runs scriptName and every tutorial after it.
@@ -17,7 +18,15 @@ function run = isetbioTutorialTest(varargin)
 % also run when named with 'selection'. A script marked '% SkipFile', or
 % under an excluded directory, is skipped in every mode.
 %
-% The options are parsed by ieRunTutorialExampleTests.
+% 'visible' is true or false, and may be combined with any other option.
+% When false, the scripts run in a second MATLAB process started with
+% -noFigureWindows, so no figure or app window appears and the run does
+% not take the keyboard focus. Its output is shown here and the run record
+% is returned as usual. When true, the scripts run in this session and
+% their figures appear. The default is true with 'selection', so that
+% checking one script shows its figures, and false otherwise.
+%
+% The options are parsed by ieRunTutorialSampleTests.
 
 repoRoot = isetbioRootPath;
 localEnsureISETCam(repoRoot);
@@ -32,14 +41,14 @@ config.skipPathPatterns = { ...
     'underDevelopment', ...
     ['hyperspectral' filesep 'support']};
 
-run = ieRunTutorialExampleTests(config,varargin{:});
+run = ieRunTutorialSampleTests(config,varargin{:});
 
 end
 
 function localEnsureISETCam(repoRoot)
 %% Add the sibling ISETCam dependency when the shared engine is unavailable.
 
-if ~isempty(which('ieRunTutorialExampleTests')), return; end
+if ~isempty(which('ieRunTutorialSampleTests')), return; end
 dependencyRoot = fullfile(fileparts(repoRoot),'isetcam');
 if ~isfolder(dependencyRoot)
     error('isetbioTutorialTest:MissingISETCam', ...

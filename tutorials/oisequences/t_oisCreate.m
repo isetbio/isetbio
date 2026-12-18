@@ -20,7 +20,7 @@
 %%
 ieInit
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Harmonic - monochrome
 % This code uses sceneCreate('harmonic', ...) function to create harmonics.

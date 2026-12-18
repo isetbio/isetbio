@@ -2,7 +2,7 @@
 %
 % Description:
 %   Rod density increases outside the fovea, reducing the retinal area
-%   available to cone apertures. This compact example compares equal-sized
+%   available to cone apertures. This compact sample compares equal-sized
 %   foveal and peripheral cMosaic patches using rod-intrusion-adjusted cone
 %   apertures.
 %

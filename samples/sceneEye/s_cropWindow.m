@@ -1,4 +1,4 @@
-%% s_cropWindowExample.m
+%% s_cropWindow.m
 %
 % **************************************************************************
 % This script renders images with ISET3d.  To install and configure ISET3d

@@ -1,9 +1,9 @@
 ---
-name: tutorial-example-authoring
-description: Create, move, review, publish, or test ISETBio tutorials, examples, and data-generation scripts. Use when working in tutorials/ or examples/, naming t_*.m, s_*.m, or data_*.m files, choosing tutorial versus example scope, adding SkipFile, or publishing teaching scripts to HTML.
+name: tutorial-sample-authoring
+description: Create, move, review, publish, or test ISETBio tutorials, samples, and data-generation scripts. Use when working in tutorials/ or samples/, naming t_*.m, s_*.m, or data_*.m files, choosing tutorial versus sample scope, adding SkipFile, or publishing teaching scripts to HTML.
 ---
 
-# Tutorial and Example Authoring
+# Tutorial and Sample Authoring
 
 ## Instructions & Guidelines
 
@@ -15,7 +15,11 @@ fundamentals. A tutorial should present object setup, key `*Get`/`*Set` calls,
 basic `*Window` or `*Plot` output, and one simple quantitative checkpoint.
 Keep it fast and readable linearly.
 
-Use `examples/` for realistic, adaptable analysis patterns. Examples may be
+Use `samples/` for realistic, adaptable analysis patterns. A "sample" is a
+code sample: a standalone `s_*.m` program. The directory was named
+`examples/` until 2026-12. "Example" now means only a source code example,
+a runnable block under an `Examples:` comment in a source file, which
+ExampleTestToolbox runs; do not use it for a sample. Samples may be
 longer and can include end-to-end numerical analysis, visualization workflows,
 realistic parameters, and tradeoff exploration.
 
@@ -33,8 +37,8 @@ name those side-effecting scripts `t_*.m` or `s_*.m`.
 - Validate a changed teaching script with the corresponding selected runner:
 
 ```matlab
-isetbioTutorialTest('selection','t_exampleName');
-isetbioExampleTest('selection','s_exampleName');
+isetbioTutorialTest('selection','t_tutorialName');
+isetbioSampleTest('selection','s_sampleName');
 ```
 
 ### Skipping and Publishing
@@ -46,14 +50,14 @@ canonical marker, not `% UTTBSkip`.
 
 For a script that runs correctly but is too heavy for routine runs, use
 `% SkipUnlessFull` instead. It is skipped by default and run by
-`isetbioTutorialTest('mode','full')` or `isetbioExampleTest('mode','full')`,
+`isetbioTutorialTest('mode','full')` or `isetbioSampleTest('mode','full')`,
 or when named with `'selection'`.
 
-Publish tutorials or examples with the ISETCam-provided utilities:
+Publish tutorials or samples with the ISETCam-provided utilities:
 
 ```matlab
 s_publishTutorials
-s_publishExamples
+s_publishSamples
 iePublish('filename.m')
 ```
 

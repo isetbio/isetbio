@@ -3,6 +3,30 @@
 This document summarizes changes affecting public APIs, compatibility, or major
 implementation paths.
 
+## 2026-12: Examples Renamed Samples
+
+The standalone `s_*.m` programs are now called samples, meaning code
+samples, and everything named for them has changed. No aliases are kept:
+the old names no longer exist.
+
+| Old | New |
+| --- | --- |
+| `examples/` | `samples/` |
+| `isetbioExampleTest` | `isetbioSampleTest` |
+| `ieExampleTest` (ISETCam) | `ieSampleTest` |
+| `ieRunTutorialExampleTests` (ISETCam engine) | `ieRunTutorialSampleTests` |
+| `s_publishExamples` (ISETCam) | `s_publishSamples` |
+
+The script filenames are unchanged. Code that builds a path with
+`'examples'`, calls an old runner, or looks for the engine's old name on
+the call stack must be updated. This needs the ISETCam commit that makes
+the same change.
+
+"Example" is now reserved for source code examples: the runnable blocks
+under an `Examples:` comment in a source file, run by ExampleTestToolbox
+through ISETValidate's `ieExamples`. Those are unchanged. Entries below
+this one use the names that were current when they were written.
+
 ## 2026-12: Full Mode for Tutorial and Example Runs
 
 `isetbioTutorialTest` and `isetbioExampleTest` accept `'mode'`, either
@@ -15,9 +39,19 @@ mode. Existing calls behave as before.
 The option and marker are implemented in ISETCam's
 `ieRunTutorialExampleTests`, which now also parses the runners' options, so
 this needs an ISETCam from 2026-12-16 or later. `ieTutorialTest` and
-`ieExampleTest` accept the same option.
+`ieExampleTest` accept the same options.
 
-Ten mRGC tutorials carry `% SkipUnlessFull`. Ten other scripts that were
+Whole-suite and `'start'` runs now execute the scripts in a second MATLAB
+process started with `-noFigureWindows`, so no figure or app window appears
+and a run does not take the keyboard focus. Output and the returned run
+record are as before. A `'selection'` run still executes in your own session
+with figures showing. Pass `'visible',true` or `'visible',false` to override
+either default.
+
+Eight mRGC tutorials carry `% SkipUnlessFull`. The three
+`t_mRGCMosaicSynthesizeAtStage` tutorials carry `% SkipFile` and are skipped in
+every mode, because their examples need lattice and connectivity files that
+a fresh checkout does not have. Ten other scripts that were
 marked `% SkipFile` but run correctly had the marker removed and now run in
 every pass.
 

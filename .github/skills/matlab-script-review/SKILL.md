@@ -1,6 +1,6 @@
 ---
 name: matlab-script-review
-description: Review existing ISETBio MATLAB tutorial, example, or demo scripts without implementing behavior. Use when asked to assess runnability, comment quality, overlap, consolidation candidates, or teaching-script coverage against the nearest object-specific _tests_ directory.
+description: Review existing ISETBio MATLAB tutorial, sample, or demo scripts without implementing behavior. Use when asked to assess runnability, comment quality, overlap, consolidation candidates, or teaching-script coverage against the nearest object-specific _tests_ directory.
 ---
 
 # MATLAB Script Review
@@ -35,7 +35,7 @@ overlapping scripts and the one teaching goal that should remain.
 
 ### Scene Review Heuristics
 
-Scene scripts and their tests live in ISETCam (`../isetcam/examples/scene/`
+Scene scripts and their tests live in ISETCam (`../isetcam/samples/scene/`
 and `../isetcam/scene/_tests_/`), not in ISETBio. Prefer existing `scene*`
 constructors, accessors, and plotting helpers. Check `s_sceneDemo.m` as a
 possible overview overlap. Review illuminant scripts (`s_sceneIlluminant.m`,
@@ -43,8 +43,8 @@ possible overview overlap. Review illuminant scripts (`s_sceneIlluminant.m`,
 the same for reflectance scripts (`s_sceneReflectanceCharts.m`,
 `s_sceneReflectanceChartBasisFunctions.m`, `s_sceneReflectanceSamples.m`).
 
-Compare relevant scene examples with the tests there, including
-`test_scenedemo.m`, `test_sceneexamples.m`, `test_sceneChangeIlluminant.m`,
+Compare relevant scene samples with the tests there, including
+`test_scenedemo.m`, `test_scenesamples.m`, `test_sceneChangeIlluminant.m`,
 `test_sceneIncreaseSize.m`, and `test_sceneHCCompress.m`.
 
 Favor a small number of high-value scripts with distinct teaching goals. Keep a
