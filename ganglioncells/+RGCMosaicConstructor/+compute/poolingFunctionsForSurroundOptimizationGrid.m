@@ -301,12 +301,16 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
 
                 if (isempty(dataOut.centerConeNumerositiesToOptimize)) || (ismember(theOptimizedCenterConesNum, dataOut.centerConeNumerositiesToOptimize))
                     
-                    optimizationResultsTargetCenterConesNum(numel(optimizationResultsTargetCenterConesNum)+1) = theOptimizedCenterConesNum;
-                    optimizationResultsFileNames{numel(optimizationResultsFileNames)+1} = RGCMosaicConstructor.filepathFor.optimizationResults(...
+                    theOptimizationFileName = RGCMosaicConstructor.filepathFor.optimizationResults(...
                             theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
                             theOptimizedCenterConesNum, ...
                             centerConeDominanceToOptimize, ...
                             'generateMissingSubDirs', generateMissingSubDirs);
+                    if (~isempty(theOptimizationFileName))
+                        optimizationResultsTargetCenterConesNum(numel(optimizationResultsTargetCenterConesNum)+1) = theOptimizedCenterConesNum;
+                        optimizationResultsFileNames{numel(optimizationResultsFileNames)+1} = theOptimizationFileName;
+                    end
+
                 end % if (ismember(theOptimizedCenterConesNum, dataOut.RFcenterConesNumToOptimizeFor))
             end % for iCenterConesNum
             fprintf('Only returning optimizationResults filename. \n')
