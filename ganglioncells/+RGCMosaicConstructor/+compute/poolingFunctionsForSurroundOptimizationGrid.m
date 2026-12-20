@@ -67,9 +67,6 @@ visualizeGaussianFitToCenterSTF = p.Results.visualizeGaussianFitToCenterSTF;
 visualizeSamplingPositionsForUncroppedMosaic = p.Results.visualizeSamplingPositionsForUncroppedMosaic;
 visualizeSpatialRelationshipToSourceMosaic = p.Results.visualizeSpatialRelationshipToSourceMosaic;
 
-randomSeed = p.Results.randomSeed;
-
-
 if (onlyReturnSurroundOptimizationResultFilenames)
     generateMissingSubDirs = false;
 else
@@ -117,19 +114,19 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
     % as well as the optimization position within the mosaic
     pSurround = p.Results;
     pSurround.surroundConnectivitySimulationParamsStruct.optimizationPosition = surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid(iOptimizationPos,:);
-    
+
     [theSurroundConnectedMRGCMosaicFullFileName, ~, theSurroundConnectedMRGCMosaicFileName, surroundConnectedMRGCMosaicSubDir] = ...
         RGCMosaicConstructor.filepathFor.exportedMosaicFileName(...
         pSurround, surroundConnectivityStage, ...
         'generateMissingSubDirs', generateMissingSubDirs);
     'clear pSurround';
 
-    
+
     % Generate the STFresponses file names
     [theInputConeMosaicSTFResponsesFullFileName, theMRGCMosaicSTFResponsesFullFileName] = ...
         RGCMosaicConstructor.filepathFor.stfResponsesFileName(...
-            theSurroundConnectedMRGCMosaicFullFileName, surroundConnectedMRGCMosaicSubDir, chromaParamsStruct, pSurround, ...
-            'generateMissingSubDirs', generateMissingSubDirs);
+        theSurroundConnectedMRGCMosaicFullFileName, surroundConnectedMRGCMosaicSubDir, chromaParamsStruct, pSurround, ...
+        'generateMissingSubDirs', generateMissingSubDirs);
 
     if (computeInputConeMosaicResponses) || (onlyVisualizeOpticsAtOptimizationGrid)
         startTime = cputime;
@@ -146,7 +143,7 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
         [theCenterConnectedMRGCMosaicFullFileName, ~, theCenterConnectedMRGCMosaicFileName] = ...
             RGCMosaicConstructor.filepathFor.exportedMosaicFileName(paramsStructCenterOnly, centerConnectivityStage);
 
-        try 
+        try
             % Load the center-connected mosaic
             load(theCenterConnectedMRGCMosaicFullFileName, 'theMRGCMosaic');
             fprintf('Succesffuly loaded MRGC mosaic from\n%s\n', theCenterConnectedMRGCMosaicFullFileName);
@@ -166,7 +163,7 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
             error('The MRGCMosaic loaded does not have RF center overlap.');
         end
 
-           
+
         if (visualizeSamplingPositionsForUncroppedMosaic) && (optimizationPositionsComputed == 1)
             superimposedSamplingRectsSmall.center = surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid(:,1:2);
             superimposedSamplingRectsSmall.xRange = surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(:,1)*0 + 0.1;
@@ -174,11 +171,11 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
 
             fprintf('Please wait. Visualizing mosaic and ALL optimization position.');
             theMRGCMosaic.visualize(...
-                    'superimposedRect', superimposedSamplingRectsSmall, ...
-                    'superimposedRectColor', [1 1 0], ...
-                    'superimposedRectLineWidth', 0.1, ...
-                    'superimposedRectAlpha', 1.0, ...
-                    'plotTitle','all positions');
+                'superimposedRect', superimposedSamplingRectsSmall, ...
+                'superimposedRectColor', [1 1 0], ...
+                'superimposedRectLineWidth', 0.1, ...
+                'superimposedRectAlpha', 1.0, ...
+                'plotTitle','all positions');
 
             superimposedRectsActual.center = surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid(:,1:2);
             superimposedRectsActual.xRange = surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(:,1);
@@ -186,11 +183,11 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
 
             fprintf('Please wait. Visualizing mosaic and ALL optimization position.');
             theMRGCMosaic.visualize(...
-                    'superimposedRect', superimposedRectsActual, ...
-                    'superimposedRectColor', [1 0.5 0.5], ...
-                    'superimposedRectLineWidth', 0.5, ...
-                    'superimposedRectAlpha', 0.2, ...
-                    'plotTitle','all positions (actual sizes)');
+                'superimposedRect', superimposedRectsActual, ...
+                'superimposedRectColor', [1 0.5 0.5], ...
+                'superimposedRectLineWidth', 0.5, ...
+                'superimposedRectAlpha', 0.2, ...
+                'plotTitle','all positions (actual sizes)');
 
             for iiOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid,1)
                 superimposedRect.center = surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid(iiOptimizationPos,:);
@@ -239,11 +236,11 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
             % here, half of the cone spacing
             theMetric = 'cone aperture';  % choose from {'cone aperture' or cone spacing'}
             theFraction = 0.25;
-    
+
             targetRGCindices =  1:theMRGCMosaic.rgcsNum;
             stimulusResolutionDegs = RGCMosaicConstructor.helper.simulateExperiment.stimulusResolutionFromConeApertureOrConeSpacing(...
                 theMRGCMosaic, targetRGCindices, theFraction, theMetric);
-    
+
             % Update the STF stimulus params struct
             surroundConnectivitySimulationParamsStruct.STFparamsStruct.displayType = 'CRT-Sony-HorwitzLab';
             surroundConnectivitySimulationParamsStruct.STFparamsStruct.displayLuminanceHeadroomPercentage = 0.1;
@@ -260,7 +257,7 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
                 'computeInputConeMosaicResponses', computeInputConeMosaicResponses, ...
                 'computeMRGCMosaicResponses', false, ...
                 'visualizeResponse', visualizeInputConeMosaicSTFResponseSequences);
-    
+
             endTime = cputime;
             fprintf('\n*******************\n Finished computing input cone mosaic responses for optimization position %d of %d in %2.1f minutes.\n************\n', ...
                 iOptimizationPos, size(surroundConnectivitySimulationParamsStruct.optimizationPositionsGrid,1), (endTime-startTime)/60);
@@ -270,8 +267,8 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
     if (optimizeSurroundConePooling) || (onlyReturnSurroundOptimizationResultFilenames)
         % Size of optimization
         optimizationRegionString = sprintf('optimizationSizeDegs_%2.1f_%2.1f', ...
-          surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(iOptimizationPos,1), ...
-          surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(iOptimizationPos,2));
+            surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(iOptimizationPos,1), ...
+            surroundConnectivitySimulationParamsStruct.optimizationSizeGrid(iOptimizationPos,2));
 
         % Assemble the surroundOptimizationString (to be added to theSurroundConnectedMRGCMosaicFullFileNames )
         surroundOptimizationString = RGCMosaicConstructor.filepathFor.surroundOptimizationString(...
@@ -295,17 +292,19 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
             doNotWorryAboutMaximizingTargetRFcenterLMconeRatio, ...
             ~onlyReturnSurroundOptimizationResultFilenames);
 
+
         if (onlyReturnSurroundOptimizationResultFilenames)
             for iCenterConesNum = 1:numel(dataOut.uniqueCenterConesNum)
                 theOptimizedCenterConesNum = dataOut.uniqueCenterConesNum(iCenterConesNum);
 
                 if (isempty(dataOut.centerConeNumerositiesToOptimize)) || (ismember(theOptimizedCenterConesNum, dataOut.centerConeNumerositiesToOptimize))
-                    
+
                     theOptimizationFileName = RGCMosaicConstructor.filepathFor.optimizationResults(...
-                            theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
-                            theOptimizedCenterConesNum, ...
-                            centerConeDominanceToOptimize, ...
-                            'generateMissingSubDirs', generateMissingSubDirs);
+                        theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
+                        theOptimizedCenterConesNum, ...
+                        centerConeDominanceToOptimize, ...
+                        'generateMissingSubDirs', generateMissingSubDirs);
+
                     if (~isempty(theOptimizationFileName))
                         optimizationResultsTargetCenterConesNum(numel(optimizationResultsTargetCenterConesNum)+1) = theOptimizedCenterConesNum;
                         optimizationResultsFileNames{numel(optimizationResultsFileNames)+1} = theOptimizationFileName;
@@ -326,7 +325,7 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
 
         % Check whether we are using RF center overlap
         if ((surroundConnectivitySimulationParamsStruct.poolingOptimizationParamsStruct.employRFCenterOverlappingMosaic) && ...
-            (theMRGCMosaic.rgcRFcentersOverlap == false))
+                (theMRGCMosaic.rgcRFcentersOverlap == false))
             error('Specified to use mosaic with RF center overlap, but the RFcenter overlap has not been performed on the loaded mosaic.\n');
         end
 
@@ -347,7 +346,7 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
                 connectivityVector = full(squeeze(theMRGCMosaic.rgcRFcenterConeConnectivityMatrix(:,theTargetRGCindex)));
                 identifiedInputConeIndices = find(connectivityVector>= minConeWeightVisualized);
                 allInputConeIndices = find(connectivityVector >=  exp(-4));
-                
+
                 hFig = figure(667);
                 ax = subplot(1,1,1);
 
@@ -382,34 +381,34 @@ for iOptimizationPos = 1:size(surroundConnectivitySimulationParamsStruct.optimiz
                         (isfield(userSuppliedInitialValuesForModelVariables, 'attemptToLoadExactOptimizationResultsFile')) && ...
                         (userSuppliedInitialValuesForModelVariables.attemptToLoadExactOptimizationResultsFile)
 
-                        if (userSuppliedInitialValuesForModelVariables.skipOptimizationIfOptimizationFileExists)
-                            optimizationResults = RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.importOptimizationResults(...
+                    if (userSuppliedInitialValuesForModelVariables.skipOptimizationIfOptimizationFileExists)
+                        optimizationResults = RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.importOptimizationResults(...
                             theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
                             theOptimizedCenterConesNum, centerConeDominanceToOptimize, 'imported exact match', ...
                             'tryAlternateH1CellIndexAsLastResort', false);
 
-                            if (~isempty(optimizationResults))
-                                fprintf('>>>>> Found previous optimization file, and since the ''skipOptimizationIfOptimizationFileExists'' is set to true, we are skipping re-optimization !! <<<< \n');
-                                continue;
-                            end
-                        end
-
-                        if (strcmp(surroundConnectivitySimulationParamsStruct.poolingOptimizationParamsStruct.poolingModel.name, 'PackerDacey2002H1FixedCellIndex'))
-                            tryAlternateH1CellIndexAsLastResort = true;
-                        else
-                            tryAlternateH1CellIndexAsLastResort = false;
-                        end
-                        optimizationResults = RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.importOptimizationResults(...
-                            theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
-                            theOptimizedCenterConesNum, centerConeDominanceToOptimize, 'imported closest match', ...
-                            'tryAlternateH1CellIndexAsLastResort', tryAlternateH1CellIndexAsLastResort);
-
                         if (~isempty(optimizationResults))
-                            userSuppliedInitialValuesForModelVariables.optimizedValues = ...      
-                                RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.extractPreviouslyOptimizedValues(optimizationResults);
+                            fprintf('>>>>> Found previous optimization file, and since the ''skipOptimizationIfOptimizationFileExists'' is set to true, we are skipping re-optimization !! <<<< \n');
+                            continue;
                         end
+                    end
+
+                    if (strcmp(surroundConnectivitySimulationParamsStruct.poolingOptimizationParamsStruct.poolingModel.name, 'PackerDacey2002H1FixedCellIndex'))
+                        tryAlternateH1CellIndexAsLastResort = true;
+                    else
+                        tryAlternateH1CellIndexAsLastResort = false;
+                    end
+                    optimizationResults = RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.importOptimizationResults(...
+                        theSurroundConnectedMRGCMosaicFullFileNames{iOptimizationPos}, ...
+                        theOptimizedCenterConesNum, centerConeDominanceToOptimize, 'imported closest match', ...
+                        'tryAlternateH1CellIndexAsLastResort', tryAlternateH1CellIndexAsLastResort);
+
+                    if (~isempty(optimizationResults))
+                        userSuppliedInitialValuesForModelVariables.optimizedValues = ...
+                            RGCMosaicConstructor.helper.surroundPoolingOptimizerEngine.extractPreviouslyOptimizedValues(optimizationResults);
+                    end
                 end % if (userSuppliedInitialValuesForModelVariables.attemptToLoadExactOptimizationResultsFile)
-               
+
                 % Optimize away !!
                 optimizationResults = RGCMosaicConstructor.compute.optimizedSurroundPoolingForTargetRGC(...
                     theMRGCMosaic, theTargetRGCindex, ...
