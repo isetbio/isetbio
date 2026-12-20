@@ -54,7 +54,7 @@ axPoolingParamsSequence = subplot(2,4,5);
 axRMSEsequence = subplot(2,4,[6 7 8]);
 
 % Compute initial visual STF to make sure everything is running ok
-[theInitialRMSE, theInitialSTFdata, theInitialPooledConeIndicesAndWeights] = theObjectiveFunction(modelVariables.initialValues);
+[~, theInitialSTFdata, theInitialPooledConeIndicesAndWeights] = theObjectiveFunction(modelVariables.initialValues);
 
 % Visualize initial setup
 RGCMosaicConstructor.visualize.currentOptimizationStage(...

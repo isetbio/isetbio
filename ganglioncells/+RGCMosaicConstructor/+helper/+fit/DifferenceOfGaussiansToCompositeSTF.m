@@ -17,7 +17,8 @@ minPeakProminance = [];
     deltaThresholdToDeclareLocalMinInSTF, minPeakProminance);
 
 % DoG param initial values and limits: intStoCsens ratio
-meanIntegratedSurroundToCenterSensitivity = RGCmodels.CronerKaplan.constants.surroundToCenterIntegratedSensitivityRatioFromEccDegsForPcells(10);
+% meanIntegratedSurroundToCenterSensitivity = RGCmodels.CronerKaplan.constants.surroundToCenterIntegratedSensitivityRatioFromEccDegsForPcells(10);
+
 intStoCsens = struct(...
     'low', targetVisualSTFparams.surroundToCenterIntegratedSensitivityRatio * (1-targetVisualSTFparamFractionalTolerances.surroundToCenterIntegratedSensitivityRatio), ...
     'high', targetVisualSTFparams.surroundToCenterIntegratedSensitivityRatio * (1+targetVisualSTFparamFractionalTolerances.surroundToCenterIntegratedSensitivityRatio), ...
