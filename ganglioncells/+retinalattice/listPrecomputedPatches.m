@@ -35,7 +35,9 @@ function [theLatticePatchFileNames, latticeGalleryDir] = listPrecomputedPatches(
 
     withGenerationProgressHistory = p.Results.withGenerationProgressHistory;
 
-    latticeGalleryDir = fullfile(isetbioDataPath, 'rgc', 'lattices');
+    % 12/22/26 dhb: The gallery moved from data/datafiles/rgc/lattices to
+    % isetbio/local. See retinalattice.galleryDir.
+    latticeGalleryDir = retinalattice.galleryDir('midget ganglion cells');
 
     listing = dir(fullfile(latticeGalleryDir, '*.mat'));
     localFileNames = {listing.name};

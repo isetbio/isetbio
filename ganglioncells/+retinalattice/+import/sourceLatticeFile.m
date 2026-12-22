@@ -10,13 +10,13 @@ function theLatticeFile = sourceLatticeFile(sourceLatticeSizeDegs, neuronType, w
 %   cMosaic and mRGCMosaic crop. They are published in the isetbio-mosaics
 %   SDR deposit rather than bundled with the repository.
 %
-%   A lattice generated locally still wins: the repository lattice gallery
-%   is searched first, so retinalattice.generatePatch output is used without
-%   a network request. Otherwise the matching deposited asset is downloaded
+%   A lattice generated locally still wins: the local lattice gallery
+%   (under isetbio/local, see retinalattice.galleryDir) is searched first,
+%   so retinalattice.generatePatch output is used without a network request. Otherwise the matching deposited asset is downloaded
 %   into the SDR cache and verified against its manifest checksum.
 %
 %   Only the final-positions lattices are deposited. The *_progress.mat
-%   files written during generation stay in the repository gallery.
+%   files written during generation stay in the local gallery.
 %
 % Inputs
 %   sourceLatticeSizeDegs - Nominal generation field of view, in degrees

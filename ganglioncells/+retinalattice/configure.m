@@ -7,15 +7,19 @@ function p = configure(sourceLatticeSizeDegs, neuronType, whichEye)
     assert(ismember(whichEye, validEyes), sprintf('Unknown eye: ''%s''.', whichEye));
     
     % Lattice gallery directory
+    %
+    % 12/22/26 dhb: The gallery is now under isetbio/local (see
+    % retinalattice.galleryDir) rather than in data/datafiles/cones/lattices
+    % and data/datafiles/rgc/lattices. Generated lattices and their
+    % *_progress.mat files were landing in the tracked part of the
+    % repository as untracked files, which can block a pull.
+    p.latticeGalleryDir = retinalattice.galleryDir(neuronType);
     switch (neuronType)
         case 'cones'
-            p.latticeGalleryDir = fullfile(isetbioDataPath, 'cones', 'lattices');
             lambdaMinMicrons = 2.15; % This will give peak density of 250,000 cones/mm2
         case 'midget ganglion cells'
-            p.latticeGalleryDir = fullfile(isetbioDataPath, 'rgc', 'lattices');
             lambdaMinMicrons = 2.15; % This will give peak density of 250,000 cones/mm2
         case 'ipRGCs'
-            p.latticeGalleryDir = fullfile(isetbioDataPath, 'rgc', 'lattices');
             lambdaMinMicrons = 200;  % This will give peak density of 50 ipRGCs/mm2
     end
 

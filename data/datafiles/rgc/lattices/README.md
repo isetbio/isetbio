@@ -1,19 +1,20 @@
 # Midget-RGC source lattices
 
-This directory is the local midget-RGC lattice gallery. It is empty in a
-fresh checkout.
+Nothing is stored in this directory any more. It is kept only for this note.
 
-The retina-wide midget-RGC lattices ISETBio ships with are published in the
+The retina-wide lattices ISETBio ships with are published in the
 `isetbio-mosaics` Stanford Digital Repository deposit,
-<https://purl.stanford.edu/vm447vf0975>, rather than bundled here. They are
-downloaded on demand, verified against the manifest checksum, and cached
-under `data/sdr/isetbio-mosaics/mrgc_lattices/`, which Git ignores.
+<https://purl.stanford.edu/vm447vf0975>. They are downloaded on demand,
+verified against the manifest checksum, and cached under
+`data/sdr/isetbio-mosaics/mrgc_lattices/`, which Git ignores.
 
-`retinalattice.import.sourceLatticeFile` searches this directory first, so a
-lattice you generate locally with `retinalattice.generatePatch` is used in
-preference to the deposited copy. Generation also writes its
-`*_progress.mat` history here; those files are large and are neither
-committed nor deposited.
+Until 2026-12-22 this directory was also the local lattice gallery: the
+place where `retinalattice.generatePatch` wrote a locally generated lattice
+and its `*_progress.mat` history. Those files then appeared as untracked
+files in the repository, which can block a pull. The local gallery is now
+`local/lattices/rgc/` (see `retinalattice.galleryDir`), and `local/` is
+ignored by Git.
 
-`retinalattice.listPrecomputedPatches` lists both what is here and what the
-deposit publishes.
+If you generated lattices here before that date, move them to
+`local/lattices/rgc/` so that `retinalattice.import.sourceLatticeFile`
+still finds them.

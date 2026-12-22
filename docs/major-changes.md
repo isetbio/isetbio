@@ -78,7 +78,9 @@ Behavior that did change:
 - `data/datafiles/cones/lattices/`, `data/datafiles/rgc/lattices/`, and
   `ganglioncells/mosaics/ONmRGC/` are empty in a fresh checkout. A file you
   generate locally into one of them still takes precedence over the deposited
-  copy.
+  copy. Since 2026-12-22 the two lattice galleries are `local/lattices/cones/`
+  and `local/lattices/rgc/` instead (see `retinalattice.galleryDir`), so that
+  generated lattices do not appear as untracked files in the repository.
 - `mRGCMosaic.listPrebakedMosaics` and
   `retinalattice.listPrecomputedPatches` list what the deposit publishes as
   well as what is present locally, rather than listing a directory.
