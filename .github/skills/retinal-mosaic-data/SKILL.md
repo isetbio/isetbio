@@ -16,8 +16,8 @@ their connectivity.
 
 | Data | Location | Contents | Role |
 | --- | --- | --- | --- |
-| Cone lattice | SDR `cone_lattices/`; local gallery `data/datafiles/cones/lattices/` | Retina-wide cone RF-center positions | Crop geometry used to construct a `cMosaic`. Resolved by `retinalattice.import.sourceLatticeFile`. |
-| RGC lattice | SDR `mrgc_lattices/`; local gallery `data/datafiles/rgc/lattices/` | Retina-wide midget-RGC RF-center positions | Crop destination geometry used to generate an RGC mosaic. Same resolver. |
+| Cone lattice | SDR `cone_lattices/`; local gallery `local/lattices/cones/` | Retina-wide cone RF-center positions | Crop geometry used to construct a `cMosaic`. Resolved by `retinalattice.import.sourceLatticeFile`. |
+| RGC lattice | SDR `mrgc_lattices/`; local gallery `local/lattices/rgc/` | Retina-wide midget-RGC RF-center positions | Crop destination geometry used to generate an RGC mosaic. Same resolver. |
 | Serialized cone mosaic | SDR `cone_mosaics/` | A local, complete `cMosaic` | Load through `mosaicLoad` for a precomputed cone realization. |
 | Pre-baked RGC mosaic | SDR `mrgc_on_circuits/`; local gallery `ganglioncells/mosaics/ONmRGC/` | A local `mRGCMosaic`, its input `cMosaic`, and computed connectivity/model data | Load through `mRGCMosaic.loadPrebakedMosaic`, which resolves via `sdrPrebakedCircuitFile`. |
 | Compute-ready RGC mosaic | External resource directory selected by `getpref('isetbio').rgcResources` | A further prepared `mRGCMosaic` used by optimization workflows | Load through `loadComputeReadyRGCMosaic`. Not part of the SDR deposit. |

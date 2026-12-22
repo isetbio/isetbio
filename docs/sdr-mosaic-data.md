@@ -94,14 +94,19 @@ This downloads all 59 files, about 1.2 GB, verifying each one.
 ## Data you generate yourself
 
 A file you generate locally always takes precedence over the deposited copy.
-The loaders look in the repository directories first:
+The loaders look in these directories first:
 
-- `data/datafiles/cones/lattices/` — cone source lattices
-- `data/datafiles/rgc/lattices/` — midget-RGC source lattices
+- `local/lattices/cones/` — cone source lattices
+- `local/lattices/rgc/` — midget-RGC source lattices
 - `ganglioncells/mosaics/ONmRGC/` — pre-baked ON-mRGC circuits
 
-These are empty in a fresh checkout, and each holds a README explaining its
-role. If you run `retinalattice.generatePatch` or synthesize your own circuit,
+The two lattice galleries moved to `local/` on 2026-12-22. Before that they
+were `data/datafiles/cones/lattices/` and `data/datafiles/rgc/lattices/`,
+where generated files appeared as untracked files in the repository.
+
+The lattice galleries do not exist in a fresh checkout and are created the
+first time they are needed; `ganglioncells/mosaics/ONmRGC/` is empty and
+holds a README explaining its role. If you run `retinalattice.generatePatch` or synthesize your own circuit,
 the result lands in one of them and is used in preference to anything
 downloaded. Lattice generation progress files (`*_progress.mat`) are local
 artifacts; they are neither committed nor deposited.

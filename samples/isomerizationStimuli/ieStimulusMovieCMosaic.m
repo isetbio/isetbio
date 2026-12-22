@@ -32,7 +32,7 @@ function iStim = ieStimulusMovieCMosaic(movieInput,varargin)
 %
 % 08/16/17  dhb  Fix call to coneDensity -> coneDensityReadData.
 %
-% This is a utility function, not an s_* example smoke-test source.
+% This is a utility function, not an s_* sample smoke-test source.
 
 %% Parse inputs
 p = inputParser;

@@ -1,7 +1,7 @@
 % Map the visual receptive field of one cone using Hartley patterns
 %
 % Description:
-%    This example illustrates the basic steps of subspace receptive-field
+%    This sample illustrates the basic steps of subspace receptive-field
 %    (RF) mapping. A compact set of orthogonal Hartley patterns is presented
 %    at forward and reverse contrast. The difference between the two cone
 %    responses weights each pattern in the reconstructed visual RF.

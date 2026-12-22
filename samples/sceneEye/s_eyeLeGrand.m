@@ -8,7 +8,7 @@
 %
 % **************************************************************************
 % SkipFile
-% LeGrand eye examples use CPU optics renders, so keep them out of routine
+% LeGrand eye samples use CPU optics renders, so keep them out of routine
 % smoke-test sessions.
 %
 % We recommend you go through t_eyeIntro.m before running

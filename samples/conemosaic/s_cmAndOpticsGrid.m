@@ -13,7 +13,7 @@ ieInit;
 %
 % Setting fastParamters to true does a more limited set of calculations and
 % the whole thing runs more quickly. If you want the larger calculation,
-% change it to false.  But put it back so isetbioExampleTest runs quickly.
+% change it to false.  But put it back so isetbioSampleTest runs quickly.
 fastParameters = true;
 
 %% Control saving of figures.
@@ -21,7 +21,7 @@ fastParameters = true;
 % We don't want tutorials saving things into the isetbio source tree
 % willy-nilly.
 %
-% Set default for save to false in any case, as for this example at least
+% Set default for save to false in any case, as for this sample at least
 % saving crushes Matlab on the autorun.
 saveFigures = false;
 figureDir = fullfile(isetbioRootPath,'local',mfilename);

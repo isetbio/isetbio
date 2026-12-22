@@ -49,10 +49,28 @@ jobs:
         with:
           path: isetbio
 
+      # A pull request that depends on a matching ISETCam change uses the
+      # ISETCam branch of the same name when one exists. Otherwise, and on
+      # pushes to main, ISETCam's default branch is used.
+      - name: Choose the ISETCam branch
+        id: isetcam
+        shell: bash
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          ref=""
+          if [ -n "$BRANCH" ] && git ls-remote --exit-code --heads \
+              https://github.com/ISET/isetcam.git "refs/heads/$BRANCH" >/dev/null; then
+            ref="$BRANCH"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "ISETCam ref: ${ref:-default branch}"
+
       - name: Check out ISETCam
         uses: actions/checkout@v6
         with:
           repository: ISET/isetcam
+          ref: ${{ steps.isetcam.outputs.ref }}
           path: isetcam
 
       - name: Set up MATLAB

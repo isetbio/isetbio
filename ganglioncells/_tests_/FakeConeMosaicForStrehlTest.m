@@ -17,6 +17,7 @@ classdef FakeConeMosaicForStrehlTest
             p.addParameter('refractiveErrorDiopters', [], @isscalar);
             p.addParameter('noLCA', false, @islogical);
             p.addParameter('zeroCenterPSF', false, @islogical);
+            p.addParameter('withZeroedPistonAndTiltZernikeCoefficients', false, @islogical);
             p.addParameter('subtractCentralRefraction', false, @islogical);
             p.addParameter('wavefrontSpatialSamples', [], @isscalar);
             p.addParameter('upsampleFactor', [], @isscalar);

@@ -31,7 +31,7 @@ function isetbioLocalHook
 %                             preferences group name). Default 'isetbio'
 % 'validationRootDir'       - String. The directory location where the
 %                             'scripts' subdirectory resides. Default
-%                             fullfile(isetbioRootPath, 'validation')
+%                             fullfile(isetbioRootPath, 'local', 'validation')
 % 'alternateFastDataDir'    - String. An alternate FAST (hash) data
 %                             directory location. Specify '' to use the
 %                             default location, i.e.,
@@ -129,7 +129,11 @@ if (exist('isetvalidateRootPath','file'))
     validationRootDir = fullfile(isetvalidateRootPath, 'isetbioRDT');
     listingScript = 'ieValidateRDTListAllValidationDirs';
 else
-    validationRootDir = fullfile(isetbioRootPath, 'validation');
+    % 12/22/26 dhb: This fallback used to be fullfile(isetbioRootPath,
+    % 'validation'), a directory that does not exist in the repository.
+    % Anything written there would have appeared as stray untracked files
+    % in the tracked tree. Now under local, which Git ignores.
+    validationRootDir = fullfile(isetbioRootPath, 'local', 'validation');
     listingScript = 'ieValidateListAllValidationDirs';
 end
 

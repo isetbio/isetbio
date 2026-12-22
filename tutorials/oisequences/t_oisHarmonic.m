@@ -12,7 +12,7 @@
 %%
 ieInit
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Create the default oi
 oi = oiCreate('wvf human');

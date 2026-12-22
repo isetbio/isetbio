@@ -8,7 +8,7 @@
 %% Initialize
 ieInit;
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Stimulus params
 % Frame duration: based on a 60 Hz refresh rate

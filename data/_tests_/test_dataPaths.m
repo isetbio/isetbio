@@ -30,14 +30,16 @@ function testDataReadersUseCanonicalTree(testCase)
 mosaicFile = mosaicName([1 1], [0 0]);
 testCase.verifyTrue(startsWith(mosaicFile, [isetbioDataPath filesep]));
 
-% Source lattices now come from the isetbio-mosaics SDR deposit, so the
-% gallery directories are empty in a fresh checkout. What must stay stable is
-% where a locally generated lattice is written and looked for, and that the
-% deposit still publishes the lattices the standard configurations name.
+% Source lattices now come from the isetbio-mosaics SDR deposit. What must
+% stay stable is where a locally generated lattice is written and looked
+% for, and that the deposit still publishes the lattices the standard
+% configurations name. As of 12/22/26 the local gallery is under
+% isetbio/local (see retinalattice.galleryDir), not in the data tree, so
+% that generated files do not appear as untracked files in the repository.
 % Checking availability here rather than downloading keeps this test offline.
 coneLatticeParams = retinalattice.configure(64, 'cones', 'right eye');
 testCase.verifyEqual(coneLatticeParams.latticeGalleryDir, ...
-    fullfile(isetbioDataPath, 'cones', 'lattices'));
+    fullfile(isetbioRootPath, 'local', 'lattices', 'cones'));
 testCase.verifyTrue(isfolder(coneLatticeParams.latticeGalleryDir));
 verifyDepositPublishes(testCase, 'cone_lattices', ...
     coneLatticeParams.patchFinalPositionsSaveFileName);
@@ -45,7 +47,7 @@ verifyDepositPublishes(testCase, 'cone_lattices', ...
 mRGCLatticeParams = retinalattice.configure(60, ...
     'midget ganglion cells', 'right eye');
 testCase.verifyEqual(mRGCLatticeParams.latticeGalleryDir, ...
-    fullfile(isetbioDataPath, 'rgc', 'lattices'));
+    fullfile(isetbioRootPath, 'local', 'lattices', 'rgc'));
 testCase.verifyTrue(isfolder(mRGCLatticeParams.latticeGalleryDir));
 verifyDepositPublishes(testCase, 'mrgc_lattices', ...
     mRGCLatticeParams.patchFinalPositionsSaveFileName);
@@ -56,7 +58,7 @@ verifyDepositPublishes(testCase, 'mrgc_lattices', ...
 mRGCLattice64Params = retinalattice.configure(64, ...
     'midget ganglion cells', 'right eye');
 testCase.verifyEqual(mRGCLattice64Params.latticeGalleryDir, ...
-    fullfile(isetbioDataPath, 'rgc', 'lattices'));
+    fullfile(isetbioRootPath, 'local', 'lattices', 'rgc'));
 verifyDepositPublishes(testCase, 'mrgc_lattices', ...
     mRGCLattice64Params.patchFinalPositionsSaveFileName);
 

@@ -32,7 +32,7 @@
 %% Initialize and clear
 clear; close all; ieInit;
 callStack = dbstack;
-isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialExampleTests'));
+isRunningTutorialTest = any(strcmp({callStack.name}, 'ieRunTutorialSampleTests'));
 
 %% Set sample wavelengths
 wave = 400:10:700;

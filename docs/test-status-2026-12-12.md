@@ -191,6 +191,9 @@ After these updates 8 scripts fail and 24 run to completion.
     `t_mRGCMosaicSynthesizeAtStage2.m`, `t_mRGCMosaicSynthesizeAtStage3.m`,
     `t_mRGCMosaicVisualize.m`, `t_mRGCMosaicVisualizeWithOptics.m`, and
     `advanced/t_mRGCMosaicEnableSurroundSconeInputs.m`.
+    On 2026-12-17 `t_mRGCMosaicSynthesizeAtStage2.m` and
+    `t_mRGCMosaicSynthesizeAtStage3.m` were changed to `% SkipFile`, to match
+    Stage1, so 8 remain `% SkipUnlessFull`.
   - Marker removed, run every time (10):
     `t_fixationalEyeMovementsAndConeMosaicVideo.m`, `t_retinalShapes2.m`,
     `t_customHumanConeMosaicsBasedOnAOmeasurements.m`, `s_cmEccentricities.m`,
@@ -213,6 +216,26 @@ After these updates 8 scripts fail and 24 run to completion.
   Not run: the tutorials in core mode, where the 10 mRGC tutorials would be
   skipped as well, and the examples in full mode, which has no
   `% SkipUnlessFull` scripts and so matches core.
+
+- 2026-12-17: the `examples/` directory was renamed `samples/`, so paths
+  and names elsewhere in this file are the old ones. It is otherwise left
+  as the record of its date. To follow an open item, read:
+
+  | In this file | Now |
+  | --- | --- |
+  | `examples/...` | `samples/...` |
+  | `isetbioExampleTest`, `ieExampleTest` | `isetbioSampleTest`, `ieSampleTest` |
+  | `ieRunTutorialExampleTests` | `ieRunTutorialSampleTests` |
+  | `s_cropWindowExample.m` | `s_cropWindow.m` |
+
+  Also from this date, whole-suite tutorial and sample runs open no figure
+  or app windows unless called with `'visible',true`. See the
+  `matlab-testing` skill and `docs/major-changes.md`.
+
+  All four suites passed after the rename, with the counts unchanged:
+  `ieTutorialTest` 43 passed and 1 skipped, `ieSampleTest` 130 and 7,
+  `isetbioTutorialTest('mode','full')` 63 and 11, `isetbioSampleTest` 43
+  and 16.
 
 Found while diagnosing, not acted on: the PSF from `oiCreate('human')` peaks
 about one sample (0.6 um) off the center sample, because the Thibos mean
