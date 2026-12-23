@@ -4,6 +4,9 @@
 # MATLAB source files are text and should use MATLAB-aware diffs.
 *.m text diff=matlab
 
+# Preserve existing CRLF line endings in third-party MATLAB files.
+external/**/*.m text=auto
+
 # Common repository data and document formats are binary.
 *.fig binary
 *.key binary
