@@ -1,11 +1,11 @@
 function t_mRGCMosaicSynthesizeAtStage1(options)
 % Denovo synthesis of the spatial position lattices of cones and mRGC RF centers (stage 1)
 %
-% SkipFile
+% SkipUnlessFull
 % UTTBSkip
-% Inspecting a lattice loads a *_progress.mat file. Those exceed the 100 MByte
-% limit of a regular (non-gitlfs) github repository, so they are not included in
-% ISETBio and this tutorial errors without them.
+% Run only in full mode, with the Stage 2 and Stage 3 tutorials, which need
+% this one's output and so must run after it. With default arguments the three
+% took about 9 minutes together under R2025b on an M1 laptop (2026-12-24).
 %
 % Syntax:
 %   t_mRGCMosaicSynthesizeAtStage1()
@@ -28,11 +28,13 @@ function t_mRGCMosaicSynthesizeAtStage1(options)
 %{
 
 % ETTBSkip
-
-% Skip running these examples during autovalidation because some of them load
-% a lattice progression file to visualize the generation progress.
-% Such files are > 100 MBytes, so they cannot be included in a regular (non-gitlfs)
-% github repository.
+%
+% All of these examples ran successfully on 2026-12-24 under R2025b.
+% Collectively they took about 9 minutes on an M1 laptop. They are skipped
+% because they take considerable time.
+%
+% The examples need to be run in order: Example #3 inspects the lattice
+% progress file that Examples #1 and #2 generate.
 
 % NOTE: To run any RGC-related ISETBio code, such as this tutorial, users must follow
 % the directions discribed in:
@@ -57,9 +59,6 @@ function t_mRGCMosaicSynthesizeAtStage1(options)
         'onlyInspectLattice', false);
 
     % Example #3: Inspect the generation of a specific lattice.
-    % This example should not be run by regular users as the required lattice
-    % progress files exceed the 100 MByte limit of regular github repositories
-    % and are therefore not included in ISETBio.
     %
     % This is a multi-step process: Do the following:
     % Step1: Find filenames of lattices that are available with their

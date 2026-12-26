@@ -1,6 +1,6 @@
 function t_mRGCMosaicSynthesizeAtStage3(options)
 % Denovo synthesis of an mRGC mosaic at different sub-stages of cone-to-mRGC RF surround connectivity (stage 3)
-% SkipFile
+% SkipUnlessFull
 % UTTBSkip
 %
 % Syntax:
@@ -22,6 +22,12 @@ function t_mRGCMosaicSynthesizeAtStage3(options)
 % Examples:
 %{
     % ETTBSkip
+    %
+    % All twelve of these examples ran successfully on 2026-12-25 under
+    % R2025b, run in order and after the Stage 2 examples. Collectively they
+    % took about 2.6 hours on an M1 laptop, most of it (about 1.9 hours) in
+    % the stage 3A example for the 25 degree mosaic. They are skipped because
+    % they take considerable time.
     %
     % NOTE: To run any RGC-related ISETBio code, such as this tutorial, users must follow
     % the directions discribed in:

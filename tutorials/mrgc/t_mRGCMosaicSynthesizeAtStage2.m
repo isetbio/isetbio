@@ -1,6 +1,6 @@
 function t_mRGCMosaicSynthesizeAtStage2(options)
 % Denovo synthesis of an mRGC mosaic at different sub-stages of cone-to-mRGC RF center connectivity (stage 2)
-% SkipFile
+% SkipUnlessFull
 % UTTBSkip
 %
 % Syntax:
@@ -27,6 +27,17 @@ function t_mRGCMosaicSynthesizeAtStage2(options)
 % Examples:
 %{
 % ETTBSkip
+%
+% These examples were run in order on 2026-12-24 and 2026-12-25 under R2025b.
+% Nine of the eleven ran successfully. The two that failed are the
+% 'macaqueTemporal9DegsMosaic' and 'VSS2024TalkTemporal9DegsMosaic' examples;
+% each has a comment above it below. Collectively the examples took about
+% 6.7 hours on an M1 laptop, nearly all of it in the two 7 degree mosaic
+% examples (about 3.2 hours each). They are skipped because they take
+% considerable time.
+%
+% The examples need to be run in order: some of them load mosaic files that
+% earlier ones generate.
 
 %
 % NOTE: To run any RGC-related ISETBio code, such as this tutorial, users must follow
@@ -100,6 +111,10 @@ function t_mRGCMosaicSynthesizeAtStage2(options)
         'identifyPooledCones', true);
 
 
+    % FAILED 2026-12-25 (R2025b): 'macaqueTemporal9DegsMosaic not found in
+    % synthesizedRGCmosaicNames. Need to add it.', from
+    % RGCMosaicConstructor.helper.utils.initializeRGCMosaicGenerationParameters.
+    %
     % Generate a macaque mRGC mosaic centerered at 9 degrees
     t_mRGCMosaicSynthesizeAtStage2(...
         'rgcMosaicName', 'macaqueTemporal9DegsMosaic', ...
@@ -110,6 +125,9 @@ function t_mRGCMosaicSynthesizeAtStage2(options)
         'identifyPooledCones', true);
 
 
+    % FAILED 2026-12-25 (R2025b): with 'regenerateMosaicAtStage2AB' false it
+    % tries to load the stage 2A center-connected mosaic file for this mosaic,
+    % which does not exist because no earlier example generates it.
     t_mRGCMosaicSynthesizeAtStage2(...
         'rgcMosaicName', 'VSS2024TalkTemporal9DegsMosaic', ...
         'coneMosaicSpecies', 'macaque', ...
